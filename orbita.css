@@ -298,3 +298,11 @@ body:has(#moviesPage:not(.hide)) header .MuiToolbar-dense .MuiButtonGroup-root {
 ) {
   color: var(--orb-brand);
 }
+
+/* La biblioteca React superpone un enlace del tamaño del póster. */
+:is(#homeTab, #moviesPage) .cardOverlayContainer > a.cardImageContainer {
+  background: transparent;
+}
+:is(#homeTab, #moviesPage) .cardOverlayContainer {
+  background: linear-gradient(to bottom, rgb(7 11 18 / 5%) 0%, rgb(7 11 18 / 12%) 65%, rgb(7 11 18 / 50%) 100%);
+}
