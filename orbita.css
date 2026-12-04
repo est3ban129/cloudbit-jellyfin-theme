@@ -100,18 +100,28 @@ body header.MuiAppBar-root:not(.osdHeader) {
 /* Si alguien está en la cabecera con un MUI anidado, no doblar el cristal. */
 body header.MuiAppBar-root .skinHeader { background: transparent; backdrop-filter: none; border: 0; }
 
+/* Barra principal más alta (64 px; 56 en móvil). Solo la primera fila: la de
+   herramientas de una biblioteca se queda en 48. El hueco de debajo lo mide
+   jellyfin-web solo, así que el contenido baja con ella. */
+body header.MuiAppBar-root > .MuiToolbar-dense:first-child { min-height: 64px; }
+@media (max-width: 600px) {
+  body header.MuiAppBar-root > .MuiToolbar-dense:first-child { min-height: 56px; }
+}
+body header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-sizeLarge { font-size: max(16px, 1rem); }
+body header.MuiAppBar-root .MuiIconButton-root .MuiSvgIcon-root { font-size: 1.6rem; }
+
 /* Vistas de la cabecera: como los enlaces de la barra lateral del panel. */
 body header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-root:not(.MuiButton-sizeLarge) {
   position: relative;
   box-sizing: border-box;
-  height: 34px;
+  height: 40px;
   min-height: 0;
-  margin-block: 7px;
-  padding: 0 12px;
+  margin-block: 12px;
+  padding: 0 14px;
   border: 1px solid transparent;
   border-radius: 12px;
   color: var(--orb-muted);
-  font-size: max(15px, .9375rem);
+  font-size: max(16px, 1rem);
   font-weight: 500;
   letter-spacing: normal;
   text-transform: none;
