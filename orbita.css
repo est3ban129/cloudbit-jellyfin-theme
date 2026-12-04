@@ -671,7 +671,7 @@ html:lang(en) #favoritesTab {
   margin: 0; aspect-ratio: 16 / 9; background-size: cover; background-position: center;
 }
 #childrenContent:has(.listItem[data-type="Episode"]) .listItemImageButton {
-  width: 2.45em; height: 2.45em; padding: 0;
+  width: 2.45rem; height: 2.45rem; padding: 0; margin: 0;
   border-radius: 50%; background: rgb(7 11 18 / 74%); color: white;
 }
 #childrenContent:has(.listItem[data-type="Episode"]) .listItemImageButton .listItemImageButton-icon { font-size: 1.35em; }
@@ -704,7 +704,7 @@ html:lang(en) #favoritesTab {
   #childrenContent:has(.listItem[data-type="Episode"]) .listViewUserDataButtons { grid-column: 2; }
 }
 @media (max-width: 600px) {
-  .detailPagePrimaryContainer:has(#childrenContent .listItem[data-type="Episode"]) {
+  .itemDetailPage .detailPagePrimaryContainer:has(#childrenContent .listItem[data-type="Episode"]) {
     grid-template-columns: 5.5rem minmax(0, 1fr);
     & > .detailImageContainer { grid-area: 1 / 1; }
     & > .detailRibbon { flex-direction: column; align-items: flex-start; }
@@ -713,5 +713,35 @@ html:lang(en) #favoritesTab {
     & #listChildrenCollapsible { margin-top: .75rem; }
   }
   #childrenContent .listItem[data-type="Episode"] .listItem-content { align-items: start; }
+  #childrenContent:has(.listItem[data-type="Episode"]) .listItemMediaInfo { display: flex; }
+  #childrenContent .listItem[data-type="Episode"] .listItem-bottomoverview { margin: .5rem 0 0; }
+  #childrenContent .listItem[data-type="Episode"] .listItem-bottomoverview p { margin: 0; line-height: 1.45; }
   #childrenContent:has(.listItem[data-type="Episode"]) .listViewUserDataButtons { grid-column: 1 / -1; }
+}
+
+/* Las fichas de series y temporadas muestran el arte panorámico de Jellyfin. */
+body:has(.itemDetailPage:not(.hide) .mainDetailButtons .btnPlaystate:is([data-type="Series"], [data-type="Season"])) {
+  --orb-series-hero: clamp(11rem, min(43vw, 47vh), 34rem);
+
+  /* Jellyfin coloca el fondo en una capa fija y el logotipo en otra distinta. */
+  &:has(.backdropContainer .displayingBackdropImage[style*="url("]) {
+    & .backgroundContainer.withBackdrop { opacity: .08; }
+    & .backdropContainer {
+      height: calc(var(--orb-series-hero) + 3.5rem);
+      bottom: auto;
+    }
+    & .backdropContainer .backdropImage { background-position: center 36%; }
+    & .itemDetailPage:not(.hide) .detailLogo { display: none; }
+  }
+
+  & .itemDetailPage:not(.hide) .itemBackdrop {
+    height: var(--orb-series-hero);
+    background-position: center 36%;
+  }
+  & .itemDetailPage:not(.hide) .itemBackdrop::after {
+    background: linear-gradient(to bottom, transparent 66%, rgb(16 25 37 / 24%) 85%, var(--orb-panel));
+  }
+
+  /* Algunos clientes cargan la imagen directamente en la cabecera. */
+  & .itemDetailPage:not(.hide):has(.itemBackdrop[style*="url("]) .detailLogo { display: none; }
 }
