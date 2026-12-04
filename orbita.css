@@ -1,0 +1,110 @@
+/* Órbita · Cloudbit para Jellyfin Web */
+:root {
+  --orb-bg: #070b12;
+  --orb-nav: #0a0f18;
+  --orb-panel: #101925;
+  --orb-raised: #182333;
+  --orb-text: #edf6ff;
+  --orb-muted: #b9c5d5;
+  --orb-brand: #f29a2e;
+  --orb-brand-ink: #15100a;
+  --orb-line: rgb(185 197 213 / 16%);
+  --orb-card: 18px;
+  --orb-control: 11px;
+}
+
+body {
+  font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--orb-text);
+}
+
+.backgroundContainer:not(.backgroundContainer-transparent):not(.withBackdrop) {
+  background-color: var(--orb-bg);
+}
+
+.skinHeader:not(.semiTransparent):not(.osdHeader) {
+  background-color: rgb(10 15 24 / 96%);
+}
+
+.mainDrawer { background-color: var(--orb-nav); }
+
+.navMenuOption-selected,
+.emby-tab-button-active {
+  color: var(--orb-brand);
+}
+
+.dialog {
+  background-color: var(--orb-panel);
+  border-radius: var(--orb-card);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
+}
+
+.dialogHeader { background-color: var(--orb-panel); }
+
+/* Las proporciones y la navegación de cada fila las gestiona Jellyfin. */
+.cardImageContainer,
+.cardOverlayContainer,
+.cardScalable {
+  border-radius: var(--orb-control);
+}
+
+.cardImageContainer { background-color: var(--orb-raised); }
+.cardText { color: var(--orb-text); }
+.cardText-secondary, .secondaryText { color: var(--orb-muted); }
+
+.sectionTitle, .itemName {
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.playbackProgress > div, .itemProgressBarForeground,
+.mdl-slider-background-lower { background-color: var(--orb-brand); }
+
+.button-submit, .detailButton.btnPlay {
+  background-color: var(--orb-brand);
+  color: var(--orb-brand-ink);
+  border-radius: var(--orb-control);
+}
+
+.emby-input, .emby-textarea, .emby-select {
+  color: var(--orb-text);
+  background-color: var(--orb-panel);
+  border: 1px solid var(--orb-line);
+  border-radius: var(--orb-control);
+}
+
+.emby-input:focus, .emby-textarea:focus, .emby-select:focus {
+  border-color: var(--orb-brand);
+}
+
+#loginPage {
+  background: radial-gradient(ellipse at 18% 8%, rgb(157 141 255 / 12%), transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgb(217 161 95 / 9%), transparent 55%),
+    var(--orb-bg);
+}
+
+#loginPage .readOnlyContent, #loginPage form { max-width: 26rem; }
+
+.itemDetailPage .detailPagePrimaryContainer {
+  background: linear-gradient(to top, rgb(7 11 18 / 96%), rgb(7 11 18 / 68%));
+}
+
+.videoOsdBottom {
+  background: linear-gradient(to top, rgb(7 11 18 / 96%), transparent);
+}
+
+@media (hover: hover) {
+  .button-submit:hover, .detailButton.btnPlay:hover { background-color: #ffb45e; }
+  .card:hover .cardImageContainer { box-shadow: inset 0 0 0 1px var(--orb-line); }
+}
+
+:is(button, a, input, select, textarea, [tabindex]):focus-visible,
+.layout-tv .card.show-focus:focus .cardScalable {
+  outline: 3px solid var(--orb-brand);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--orb-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardScalable, .cardOverlayContainer { transition: none; }
+}
