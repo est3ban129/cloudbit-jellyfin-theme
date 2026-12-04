@@ -219,12 +219,29 @@ body {
   color: var(--orb-brand-ink);
   background: var(--orb-brand);
 }
+/* El marco queda dentro de la imagen y por encima de las capas de Jellyfin. */
+#homeTab .cardScalable {
+  isolation: isolate;
+  overflow: hidden;
+}
+#homeTab .cardScalable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: inherit;
+}
+#homeTab .innerCardFooter:has(.itemProgressBar) {
+  inset-inline: .7rem;
+  bottom: .4rem;
+  width: auto;
+}
 @media (hover: hover) {
-  #homeTab .card:hover .cardScalable {
-    box-shadow: 0 0 0 2px #d9a15f, 0 5px 18px rgb(0 0 0 / 32%);
+  #homeTab .card:hover .cardScalable::after {
+    box-shadow: inset 0 0 0 3px var(--orb-brand), inset 0 0 0 4px var(--orb-brand-ink);
   }
 }
-#homeTab .card:focus-within .cardScalable {
-  outline: 2px solid var(--orb-brand);
-  outline-offset: 2px;
+#homeTab .card:focus-within .cardScalable::after {
+  box-shadow: inset 0 0 0 3px var(--orb-brand), inset 0 0 0 4px var(--orb-brand-ink);
 }
