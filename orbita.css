@@ -171,3 +171,58 @@ body {
   letter-spacing: -.02em;
 }
 #forgotPasswordPage .fieldDescription { color: var(--orb-muted); }
+
+/* Portada: títulos y controles comparten el mismo alineado que las carátulas. */
+#homeTab {
+  background: radial-gradient(ellipse 75% 24rem at 10% 0, rgb(157 141 255 / 8%), transparent), var(--orb-bg);
+}
+#homeTab .verticalSection { margin-bottom: clamp(1rem, 2vw, 2rem); }
+#homeTab .sectionTitle {
+  color: var(--orb-text);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+#homeTab .sectionTitle::before {
+  content: "";
+  display: inline-block;
+  width: .22em;
+  height: .85em;
+  margin-inline-end: .5em;
+  border-radius: 1em;
+  background: var(--orb-brand);
+  vertical-align: -.02em;
+}
+#homeTab .cardScalable {
+  box-shadow: 0 3px 12px rgb(0 0 0 / 22%), 0 0 0 1px var(--orb-line);
+}
+#homeTab .cardText {
+  text-align: start;
+  padding-inline: .15rem;
+}
+#homeTab .cardText-first { font-weight: 600; }
+#homeTab .cardText-secondary { font-size: .9em; color: var(--orb-muted); }
+#homeTab .itemProgressBar {
+  height: .3rem;
+  border-radius: 1rem;
+  background: rgb(7 11 18 / 80%);
+  overflow: hidden;
+}
+#homeTab .emby-scrollbuttons-button {
+  background: var(--orb-panel);
+  color: var(--orb-text);
+  border-radius: 50%;
+}
+#homeTab .emby-scrollbuttons-button:disabled { opacity: .35; }
+#homeTab .cardOverlayFab-primary {
+  color: var(--orb-brand-ink);
+  background: var(--orb-brand);
+}
+@media (hover: hover) {
+  #homeTab .card:hover .cardScalable {
+    box-shadow: 0 0 0 2px #d9a15f, 0 5px 18px rgb(0 0 0 / 32%);
+  }
+}
+#homeTab .card:focus-within .cardScalable {
+  outline: 2px solid var(--orb-brand);
+  outline-offset: 2px;
+}
