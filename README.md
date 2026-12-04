@@ -1,13 +1,13 @@
 # Órbita para Jellyfin Web
 
-Tema oscuro de Cloudbit con superficies azul noche, controles ámbar y foco visible para navegar por el catálogo. Hoja de estilos independiente, sin fuentes ni imágenes remotas.
+Tema oscuro de Cloudbit con superficies azul noche, controles ámbar y foco visible para navegar por el catálogo. La tipografía Inter se carga desde jsDelivr y dispone de una alternativa local del sistema.
 
 ## Instalar en tu servidor beta
 
 Para cargar esta versión, coloca esta línea al principio del campo **CSS personalizado** y guarda los cambios.
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/est3ban129/cloudbit-jellyfin-theme@f39b6474b6b4c05ca12ddf3abc0174b4a0a2bb38/orbita.css");
+@import url("https://cdn.jsdelivr.net/gh/est3ban129/cloudbit-jellyfin-theme@c3f44efc557ca874ee6ddd22e8e60a6bcd49a8b0/orbita.css");
 ```
 
 También puedes instalar una copia local del CSS siguiendo estos pasos.
