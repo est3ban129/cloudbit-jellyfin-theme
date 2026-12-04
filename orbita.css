@@ -730,13 +730,13 @@ body:has(.itemDetailPage:not(.hide) .mainDetailButtons .btnPlaystate:is([data-ty
       height: calc(var(--orb-series-hero) + 3.5rem);
       bottom: auto;
     }
-    & .backdropContainer .backdropImage { background-position: center 36%; }
+    & .backdropContainer .backdropImage { background-position: center 45%; }
     & .itemDetailPage:not(.hide) .detailLogo { display: none; }
   }
 
   & .itemDetailPage:not(.hide) .itemBackdrop {
     height: var(--orb-series-hero);
-    background-position: center 36%;
+    background-position: center 45%;
   }
   & .itemDetailPage:not(.hide) .itemBackdrop::after {
     background: linear-gradient(to bottom, transparent 66%, rgb(16 25 37 / 24%) 85%, var(--orb-panel));
@@ -744,4 +744,41 @@ body:has(.itemDetailPage:not(.hide) .mainDetailButtons .btnPlaystate:is([data-ty
 
   /* Algunos clientes cargan la imagen directamente en la cabecera. */
   & .itemDetailPage:not(.hide):has(.itemBackdrop[style*="url("]) .detailLogo { display: none; }
+}
+
+/* Si Jellyfin omite el fondo, se puede reutilizar un fotograma ya cargado.
+   Su copia decorativa sigue la cabecera al hacer scroll y no intercepta los controles. */
+body:not(:has(.backdropContainer .displayingBackdropImage[style*="url("]))
+.itemDetailPage:not(.hide):has(.mainDetailButtons .btnPlaystate:is([data-type="Series"], [data-type="Season"])):not(:has(.itemBackdrop[style*="url("])) {
+  @media (max-width: 600px) {
+    & .itemBackdrop { height: .75rem; }
+    & .detailLogo { display: none; }
+  }
+  @supports (position-anchor: --orb-series-art) and (height: anchor-size(height)) {
+    &:has(:is(#childrenContent .vertical-list > .listItem[data-type="Episode"]:first-child .listItemImage, .nextUpItems > .card[data-type="Episode"]:first-child .cardImageContainer)[style*="url("]) {
+      & .itemBackdrop { anchor-name: --orb-series-art; height: var(--orb-series-hero); }
+      & .detailLogo { display: none; }
+
+      /* La contención nativa recortaría la copia al tamaño de la miniatura. */
+      & #childrenContent .vertical-list > .listItem[data-type="Episode"]:first-child,
+      & .nextUpItems > .card[data-type="Episode"]:first-child,
+      & .nextUpItems > .card[data-type="Episode"]:first-child :is(.cardScalable, .cardImageContainer) {
+        contain: style;
+      }
+      & :is(#childrenContent .vertical-list > .listItem[data-type="Episode"]:first-child .listItemImage, .nextUpItems > .card[data-type="Episode"]:first-child .cardImageContainer)[style*="url("]::before {
+        content: "";
+        pointer-events: none;
+        position: fixed;
+        position-anchor: --orb-series-art;
+        top: anchor(top);
+        left: anchor(left);
+        width: anchor-size(width);
+        height: anchor-size(height);
+        background-image: inherit;
+        background-size: cover;
+        background-position: center 36%;
+        mask-image: linear-gradient(black 73%, transparent);
+      }
+    }
+  }
 }
