@@ -7,7 +7,7 @@ Tema oscuro de Cloudbit con superficies azul noche, controles ámbar y foco visi
 Para cargar esta versión, coloca esta línea al principio del campo **CSS personalizado** y guarda los cambios.
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/est3ban129/cloudbit-jellyfin-theme@52963371a3754fb05ec7493d07f0a613e1173949/orbita.css");
+@import url("https://cdn.jsdelivr.net/gh/est3ban129/cloudbit-jellyfin-theme@8e14d85089bffeaf26307d0904c27965634f436c/orbita.css");
 ```
 
 También puedes instalar una copia local del CSS siguiendo estos pasos.
