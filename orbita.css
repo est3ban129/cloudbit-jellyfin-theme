@@ -111,7 +111,7 @@ body header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-root:
   border: 1px solid transparent;
   border-radius: 12px;
   color: var(--orb-muted);
-  font-size: .9375rem;
+  font-size: max(15px, .9375rem);
   font-weight: 500;
   letter-spacing: normal;
   text-transform: none;
@@ -154,7 +154,7 @@ body header.MuiAppBar-root .MuiChip-root {
   border-radius: var(--orb-control);
   background: transparent;
   color: var(--orb-meta);
-  font-size: .8125rem;
+  font-size: max(13px, .8125rem);
   font-variant-numeric: tabular-nums;
 }
 /* «Reproducir todo» y «Aleatorio» son secundarios: el naranja queda para el Play de cada título. */
@@ -199,7 +199,7 @@ body:has(:is(#moviesPage, #tvshowsPage):not(.hide)) header .MuiToolbar-dense .Mu
 .sectionTitle, .itemName { letter-spacing: -.02em; }
 :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .sectionTitle {
   color: var(--orb-text);
-  font-size: 1.125rem;
+  font-size: max(17px, 1.125rem);
   font-weight: 600;
   letter-spacing: -.01em;
 }
@@ -332,7 +332,7 @@ html:not(.layout-tv) :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .ca
   color: var(--orb-text);
   border: 1px solid rgb(255 255 255 / 14%);
   box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
-  font-size: .75rem;
+  font-size: max(12px, .75rem);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -363,7 +363,7 @@ html:not(.layout-tv) :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .ca
   .skinBody .card:hover .cardScalable :is(a.cardImageContainer, .cardContent > .cardImageContainer) { transform: scale(1.05); }
 }
 /* Teclado y mandos: un aro de 2 px dentro de la carátula. */
-.skinBody .card:focus-within .cardScalable::after,
+.skinBody .card:is(:focus-visible, :has(:focus-visible)) .cardScalable::after,
 .layout-tv .card.show-focus:focus .cardScalable::after {
   box-shadow: inset 0 0 0 2px var(--orb-brand-2), inset 0 0 0 3px rgb(7 11 18 / 80%);
 }
@@ -399,11 +399,22 @@ body .MuiButton-containedPrimary:not(.MuiButtonGroup-grouped) {
   text-transform: none;
 }
 @media (hover: hover) {
-  .button-submit:hover, :is(#forgotPasswordPage, .forgotPasswordPinPage) .submit:hover,
-  body .MuiButton-containedPrimary:not(.MuiButtonGroup-grouped):hover { background-color: var(--orb-brand-2); transform: translateY(-1px); }
-  .raised:not(.button-submit):hover, .button-cancel:hover { background: rgb(255 255 255 / 10%); }
+  .button-submit:not(:disabled):hover, :is(#forgotPasswordPage, .forgotPasswordPinPage) .submit:not(:disabled):hover,
+  body .MuiButton-containedPrimary:not(.MuiButtonGroup-grouped):not(.Mui-disabled):hover { background-color: var(--orb-brand-2); transform: translateY(-1px); }
+  .raised:not(.button-submit):not(:disabled):hover, .button-cancel:not(:disabled):hover { background: rgb(255 255 255 / 10%); }
 }
-.button-submit:active { transform: scale(.97); }
+.button-submit:not(:disabled):active { transform: scale(.97); }
+.button-submit:disabled,
+:is(#forgotPasswordPage, .forgotPasswordPinPage) .submit:disabled,
+body .MuiButton-containedPrimary.Mui-disabled:not(.MuiButtonGroup-grouped) {
+  background-color: rgb(255 255 255 / 7%);
+  background-image: none;
+  color: rgb(237 246 255 / 42%);
+  box-shadow: inset 0 0 0 1px var(--orb-line);
+  cursor: not-allowed;
+  transform: none;
+}
+.raised:not(.button-submit):disabled, .button-cancel:disabled { opacity: .5; cursor: not-allowed; }
 
 .emby-input, .emby-textarea, .emby-select, body .MuiOutlinedInput-root {
   color: var(--orb-text);
@@ -419,6 +430,27 @@ body .MuiOutlinedInput-notchedOutline { border-color: var(--orb-line-strong); bo
 }
 body .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--orb-brand-2); }
 .emby-select-withcolor { background-color: rgb(255 255 255 / 4%); }
+/* themes/dark pone .16em de borde y .2em de radio a los selects con color. */
+.emby-select.emby-select-withcolor {
+  border: 1px solid var(--orb-line-strong);
+  border-radius: var(--orb-control);
+}
+:is(.emby-input, .emby-textarea, body .MuiInputBase-input)::placeholder { color: var(--orb-meta); opacity: 1; }
+
+/* Campos «filled» de las páginas React de ajustes */
+body .MuiFilledInput-root {
+  background-color: rgb(7 11 18 / 55%);
+  border: 1px solid var(--orb-line-strong);
+  border-radius: var(--orb-control);
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+@media (hover: hover) {
+  body .MuiFilledInput-root:hover:not(.Mui-disabled) { background-color: rgb(255 255 255 / 4%); }
+}
+body .MuiFilledInput-root.Mui-focused { background-color: rgb(7 11 18 / 55%); border-color: var(--orb-brand-2); box-shadow: var(--orb-ring); }
+body .MuiFilledInput-root.Mui-error { border-color: #f87171; }
+body .MuiFilledInput-root.Mui-disabled { background-color: rgb(7 11 18 / 30%); border-style: dashed; opacity: .7; }
+body .MuiFilledInput-root::before, body .MuiFilledInput-root::after { display: none; }
 .selectLabel, .inputLabel, .fieldDescription { color: var(--orb-meta); }
 .inputLabelFocused, .selectLabelFocused, .textareaLabelFocused { color: var(--orb-brand-2); }
 
@@ -432,10 +464,19 @@ body :is(.MuiCheckbox-root, .MuiRadio-root).Mui-checked { color: var(--orb-brand
 body .MuiSwitch-switchBase.Mui-checked { color: var(--orb-brand-2); }
 body .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background-color: var(--orb-brand); }
 
-/* Foco visible y coherente con el panel. */
+/* Foco visible y coherente con el panel. Jellyfin quita el contorno con
+   !important en sus botones y campos: hay que devolverlo igual. */
 :is(button, a, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--orb-brand-2);
   outline-offset: 2px;
+}
+:is(.emby-button, .paper-icon-button-light, .textActionButton, .emby-input, .emby-select):focus-visible {
+  outline: 2px solid var(--orb-brand-2) !important;
+  outline-offset: 2px;
+}
+/* Dentro de cajas que recortan, el aro va hacia dentro. */
+:is(.skinBody .cardOverlayButton, #childrenContent .listItemButton, .dialog .actionSheetMenuItem, .mainDrawer .navMenuOption):focus-visible {
+  outline-offset: -2px !important;
 }
 
 /* ── 6. Capas flotantes ─────────────────────────────────────────────── */
@@ -453,8 +494,22 @@ body .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background-color: va
 .dialog.dialog-fullscreen, .dialog.dialog-fixedSize.dialog-fullscreen-lowres { border-radius: 0; }
 .dialogHeader { background-color: transparent; border-bottom: 1px solid var(--orb-line); }
 .formDialogFooter { background: var(--orb-panel); border-top: 1px solid var(--orb-line); }
-.dialog .actionSheetMenuItem { border-radius: var(--orb-control); margin-inline: .35rem; }
-.dialog .actionSheetMenuItem:is(:hover, :focus-visible) { background-color: rgb(255 255 255 / 6%); color: var(--orb-text); }
+.dialog.actionSheet.actionsheet-not-fullscreen { border-radius: var(--orb-card) !important; }
+.dialog .actionSheetMenuItem {
+  box-sizing: border-box;
+  width: calc(100% - .7rem);
+  margin-inline: .35rem;
+  border-radius: var(--orb-control);
+}
+@media (hover: hover) {
+  .dialog .actionSheetMenuItem:hover { background-color: rgb(255 255 255 / 7%); color: var(--orb-text); }
+}
+.dialog .actionSheetMenuItem:focus-visible {
+  background-color: rgb(255 255 255 / 9%);
+  box-shadow: inset 0 0 0 2px var(--orb-brand-2);
+  color: var(--orb-text);
+  outline: none !important;
+}
 .dialog .actionsheetMenuItemIcon.check { color: var(--orb-brand-2); }
 
 body :is(.MuiDialog-paper, .MuiMenu-paper, .MuiPopover-paper) {
@@ -480,7 +535,7 @@ body .MuiTooltip-tooltip {
   color: var(--orb-text);
   border: 1px solid var(--orb-line-2);
   border-radius: 8px;
-  font-size: .8125rem;
+  font-size: max(13px, .8125rem);
 }
 .toast { background: var(--orb-raised); color: var(--orb-text); border: 1px solid var(--orb-line-2); border-radius: var(--orb-control); box-shadow: 0 12px 32px rgb(0 0 0 / 45%); }
 
@@ -611,7 +666,7 @@ html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:not(:has(> .c
   color: var(--orb-meta);
   border-color: transparent;
   border-radius: 99px;
-  font-size: .75rem;
+  font-size: max(12px, .75rem);
   font-weight: 600;
 }
 :is(#moviesPage, #tvshowsPage) .alphaPicker-fixed-right .Mui-selected {
@@ -691,7 +746,8 @@ body:has(.itemDetailPage:not(.hide)) {
     -webkit-mask-image: linear-gradient(180deg, #000 0 52%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0 52%, transparent 100%);
   }
-  & .itemDetailPage:not(.hide) .itemBackdrop { height: var(--orb-hero); background-image: none !important; }
+  & .itemDetailPage:not(.hide) .itemBackdrop { height: var(--orb-hero); }
+  &:has(.backdropContainer .displayingBackdropImage[style*="url("]) .itemDetailPage:not(.hide) .itemBackdrop { background-image: none !important; }
   & .itemDetailPage:not(.hide) .detailLogo {
     filter: drop-shadow(0 4px 24px rgb(0 0 0 / 55%));
   }
@@ -743,17 +799,23 @@ body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop::after {
   border-radius: var(--orb-poster-radius);
   box-shadow: 0 30px 70px rgb(0 0 0 / 55%), 0 0 0 1px var(--orb-poster-line);
 }
-.itemDetailPage .detailImageContainer .card:hover .cardScalable { transform: none; }
+/* .card lleva contain: paint; sin liberarlo, la sombra y el filo exterior se recortan. */
+.itemDetailPage .detailImageContainer .card:not(.show-animation) { contain: layout style; }
+@media (hover: hover) and (pointer: fine) {
+  .skinBody .itemDetailPage .detailImageContainer .card:hover .cardScalable::after { box-shadow: inset 0 0 0 1px var(--orb-poster-line); }
+  .skinBody .itemDetailPage .detailImageContainer .card:hover .cardScalable .cardImageContainer { transform: none; }
+}
 
 /* Datos: chips como los de la ficha del Catálogo. */
 .itemDetailPage .itemMiscInfo { color: var(--orb-muted); gap: .4rem; flex-wrap: wrap; }
 .itemDetailPage .itemMiscInfo .mediaInfoItem { margin-right: .35rem; }
 .itemDetailPage :is(.mediaInfoOfficialRating, .mediaInfoText) {
-  padding: .1em .5em;
-  border: 1px solid var(--orb-line-2);
-  border-radius: 7px;
+  padding: 2px 8px;
+  border: 1px solid var(--orb-line);
+  border-radius: var(--orb-control);
   color: var(--orb-muted);
-  font-size: .8125rem;
+  font-size: max(13px, .8125rem);
+  line-height: 1.25rem;
 }
 .itemDetailPage .starRatingContainer .material-icons, .itemDetailPage .starIcon { color: #fbbf24; }
 .itemDetailPage .mediaInfoCriticRating { font-variant-numeric: tabular-nums; }
@@ -826,29 +888,60 @@ body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop::after {
 .skinBody [data-isfavorite="true"] .favorite { color: var(--orb-fav); }
 
 /* Enlaces externos (IMDb, TMDB…): botones discretos; se oculta la coma que Jellyfin intercala. */
-.itemDetailPage.page .itemExternalLinks { font-size: 0; }
+/* El estilo en línea (font-size:92%; margin:.7em 0) solo cede con !important. */
+.itemDetailPage.page .itemExternalLinks { font-size: 0 !important; margin-block: .6rem !important; }
 .itemDetailPage .itemExternalLinks .button-link {
   display: inline-block;
-  padding: .2em .65em;
+  padding: 2px 8px;
   margin: 0 .25rem .25rem 0;
   color: var(--orb-text);
   background: rgb(255 255 255 / 6%);
-  border: 1px solid var(--orb-line-2);
-  border-radius: 8px;
-  font-size: .8125rem;
+  border: 1px solid var(--orb-line);
+  border-radius: var(--orb-control);
+  font-size: max(13px, .8125rem);
+  line-height: 1.25rem;
   font-weight: 500;
 }
+
+/* Pistas de vídeo, audio y subtítulos: como el select del Catálogo. */
+.itemDetailPage .trackSelections .selectContainer { align-items: center; }
+.itemDetailPage .trackSelections .selectContainer .detailTrackSelect.emby-select-withcolor {
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 0 2rem 0 .75rem;
+  border: 1px solid var(--orb-line-strong);
+  border-radius: var(--orb-control);
+  background-color: rgb(255 255 255 / 4%);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.itemDetailPage .trackSelections .selectContainer .detailTrackSelect.emby-select-withcolor:focus {
+  border-color: var(--orb-brand-2) !important;
+  box-shadow: var(--orb-ring);
+}
+.itemDetailPage .trackSelections .selectContainer .selectArrowContainer {
+  top: 50%;
+  right: .6rem;
+  transform: translateY(-50%);
+  color: var(--orb-meta);
+  pointer-events: none;
+}
+.itemDetailPage .trackSelections .selectContainer .selectArrowContainer .selectArrow { margin-top: 0; }
+.layout-mobile .itemDetailPage .trackSelections .selectContainer > .selectLabel,
+.layout-mobile .itemDetailPage .detailsGroupItem .label { flex: 0 0 6em; }
 .itemDetailPage .itemGenres .button-link, .itemDetailPage .itemTags .button-link { font-weight: 500; }
 
 /* Reparto: retratos con el mismo filo. */
 .itemDetailPage #castContent .cardScalable { border-radius: var(--orb-poster-radius); }
 .itemDetailPage .detailPageSecondaryContainer .emby-scroller-container { overflow-x: clip; }
-.itemDetailPage .detailVerticalSection .sectionTitle { color: var(--orb-text); font-size: 1.125rem; font-weight: 600; }
+.itemDetailPage .detailVerticalSection .sectionTitle { color: var(--orb-text); font-size: max(17px, 1.125rem); font-weight: 600; }
 
 /* Listas genéricas (pistas, capítulos, temporadas) */
 .skinBody .listItem { border-radius: var(--orb-control); }
-.skinBody .listItem:focus-within { background-color: rgb(255 255 255 / 5%); }
+.skinBody .listItem:is(:focus-visible, :has(:focus-visible)) { background-color: rgb(255 255 255 / 5%); }
 .skinBody :is(.listItemButton, .detailButton):focus-visible { color: var(--orb-text); }
+.itemDetailPage .detailButton.btnPlay:focus-visible { color: var(--orb-brand-ink); }
 
 /* Ficha en móvil: cartel pequeño junto al título y botones debajo. */
 @media (max-width: 800px) {
@@ -861,7 +954,7 @@ body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop::after {
     box-sizing: border-box;
   }
   .itemDetailPage .detailImageContainer { flex: 0 0 5rem; height: auto; }
-  .itemDetailPage .detailImageContainer > .card { position: relative; inset: auto; width: 100%; margin: 0; }
+  .itemDetailPage .detailImageContainer.hide-mobile > .card { position: relative; inset: auto; width: 100%; margin: 0; }
   body:has(.itemDetailPage:not(.hide)) { --orb-hero: clamp(10rem, 52vw, 16rem); }
   .itemDetailPage .detailRibbon {
     box-sizing: border-box;
@@ -884,7 +977,8 @@ body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop::after {
     justify-content: flex-start;
   }
   .itemDetailPage .detailRibbon .mainDetailButtons { flex-wrap: wrap; }
-  .itemDetailPage .detailPagePrimaryContent { flex: 0 0 100%; padding-inline: 0; box-sizing: border-box; min-width: 0; }
+  /* Jellyfin fuerza 5% !important en móvil: dos márgenes distintos en la misma columna. */
+  .itemDetailPage .detailPagePrimaryContainer > .detailPagePrimaryContent { flex: 0 0 100%; padding-inline: 0 !important; box-sizing: border-box; min-width: 0; }
   .itemDetailPage #childrenContent .vertical-list { padding-inline: 0; }
 }
 
@@ -924,12 +1018,13 @@ body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop::after {
   /* «Temporada N» como chip neutro: el título manda. */
   & .nameContainer .itemName.subtitle {
     margin: 0;
-    padding: .25em .7em;
-    border: 1px solid var(--orb-line-2);
-    border-radius: 99px;
-    background: rgb(255 255 255 / 6%);
-    color: var(--orb-text);
-    font-size: .88em;
+    padding: 2px 8px;
+    border: 1px solid var(--orb-line);
+    border-radius: var(--orb-control);
+    background: transparent;
+    color: var(--orb-muted);
+    font-size: max(13px, .8125rem);
+    line-height: 1.25rem;
     font-weight: 600;
     text-shadow: none;
   }
@@ -941,7 +1036,7 @@ body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop::after {
   & .detailSectionContent .overview { max-width: 76ch; margin: .25rem 0; }
   & .overview-controls { min-height: 0; justify-content: flex-start; }
   & .overview-controls .overview-expand { margin: .25em 0; padding: .35em 0; color: var(--orb-text); text-decoration: underline; text-underline-offset: .2em; }
-  & .itemExternalLinks { margin-block: .55rem .15rem; }
+  & .itemExternalLinks { margin-block: .55rem .15rem !important; }
   & #listChildrenCollapsible { margin: 1.25rem 0 0; padding: 0; }
   & #listChildrenCollapsible > .sectionTitle {
     display: block !important;
@@ -1025,7 +1120,7 @@ body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop::after {
 }
 #childrenContent:has(.listItem[data-type="Episode"]) .listItemButton { margin: 0; color: var(--orb-meta); border-radius: 50%; }
 #childrenContent:has(.listItem[data-type="Episode"]) .listItemButton:is(:hover, :focus-visible) { color: var(--orb-text); background: rgb(255 255 255 / 8%); }
-#childrenContent:has(.listItem[data-type="Episode"]) .listItem:focus-within { border-color: rgb(255 180 94 / 60%); }
+#childrenContent:has(.listItem[data-type="Episode"]) .listItem:is(:focus-visible, :has(:focus-visible)) { border-color: rgb(255 180 94 / 60%); }
 #childrenContent .listItem[data-type="Episode"] :is(.itemProgressBar, .listItemProgressBar) { height: 4px; border-radius: 99px; overflow: hidden; }
 @media (hover: hover) {
   #childrenContent .listItem[data-type="Episode"]:hover { background: rgb(255 255 255 / 5%); border-color: rgb(255 255 255 / 16%); }
@@ -1067,6 +1162,11 @@ body:not(:has(.backdropContainer .displayingBackdropImage[style*="url("]))
       & .nextUpItems > .card[data-type="Episode"]:first-child,
       & .nextUpItems > .card[data-type="Episode"]:first-child :is(.cardScalable, .cardImageContainer) {
         contain: style;
+      }
+      & #childrenContent .vertical-list > .listItem[data-type="Episode"]:first-child {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgb(10 15 24 / 82%);
       }
       & :is(#childrenContent .vertical-list > .listItem[data-type="Episode"]:first-child .listItemImage, .nextUpItems > .card[data-type="Episode"]:first-child .cardImageContainer)[style*="url("]::before {
         content: "";
@@ -1123,9 +1223,152 @@ body:not(:has(.backdropContainer .displayingBackdropImage[style*="url("]))
   color: var(--orb-text);
 }
 
+/* ── 11 bis. Piezas sueltas de Jellyfin ─────────────────────────────── */
+/* El lienzo lo pinta html (body es transparent!important) y MUI define
+   su paleta en html[data-theme]: sin esto queda el gris #101010. */
+html[data-theme] {
+  --jf-palette-background-default: var(--orb-bg);
+  --jf-palette-background-paper: var(--orb-panel);
+  --jf-palette-background-paperChannel: 16 25 37;
+}
+html:root { background-color: var(--orb-bg); }
+
+/* Restos del azul de Jellyfin (#00a4dc). La grabación sigue en rojo. */
+body .mdl-spinner .mdl-spinner__layer { border-color: var(--orb-brand-2); }
+body .listItemIcon:not(.listItemIcon-transparent) {
+  background-color: var(--orb-raised);
+  color: var(--orb-brand-2);
+  box-shadow: inset 0 0 0 1px var(--orb-line-2);
+}
+body .listItemImageButton:hover { background: rgb(242 154 46 / 20%); color: var(--orb-brand-2); transform: none; }
+body progress::-webkit-progress-value { background-color: var(--orb-brand-2); }
+body progress::-moz-progress-bar { background-color: var(--orb-brand-2); }
+body progress[aria-valuenow]::before { background-color: var(--orb-brand-2); }
+body .iconOsdProgressInner { background: var(--orb-brand-2); }
+body .button-accent-flat { color: var(--orb-brand-2) !important; }
+
+/* Esquinas de las carátulas con foco o en TV: el tema oscuro vuelve a .2em. */
+.card .cardBox:not(.visualCardBox) { --jf-card-borderRadius: var(--orb-poster-radius); }
+.skinBody .card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable { border-radius: var(--orb-poster-radius); }
+
+/* Grupos de la barra: las esquinas exteriores siguen la curva del grupo. */
+body header.MuiAppBar-root .MuiButtonGroup-root > .MuiButtonGroup-grouped:first-of-type {
+  border-start-start-radius: var(--orb-control);
+  border-end-start-radius: var(--orb-control);
+}
+body header.MuiAppBar-root .MuiButtonGroup-root > .MuiButtonGroup-grouped:last-of-type {
+  border-start-end-radius: var(--orb-control);
+  border-end-end-radius: var(--orb-control);
+}
+
+/* Play fijo de las carátulas en táctil: cristal para leerse sobre carteles claros. */
+.skinBody .card .cardScalable > a > .cardOverlayButton-br .cardOverlayButton.MuiIconButton-root[data-action="play"] {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  color: var(--orb-text);
+  background: var(--orb-glass);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
+}
+.skinBody .card .cardScalable > a > .cardOverlayButton-br .cardOverlayButton.MuiIconButton-root[data-action="play"]:active {
+  color: var(--orb-brand-ink);
+  background: var(--orb-brand);
+}
+
+/* Mientras carga una ficha no se pinta el arte de la anterior. */
+body:not(:has(.itemDetailPage:not(.hide) .detailPagePrimaryContainer .itemName:not(:empty))) .backdropContainer .backdropImage::before,
+body:not(:has(.itemDetailPage:not(.hide) .detailPagePrimaryContainer .itemName:not(:empty))) .backdropContainer .backdropImage::after {
+  opacity: 0;
+}
+body:has(.itemDetailPage:not(.hide) .detailPagePrimaryContainer .itemName:not(:empty)) .backdropContainer .backdropImage::before {
+  transition: opacity .45s var(--orb-ease) .35s;
+}
+@keyframes orb-arte-entra { from { opacity: 0; } }
+@supports (animation-timeline: scroll()) {
+  body:has(.itemDetailPage:not(.hide) .detailPagePrimaryContainer .itemName:not(:empty)) .backdropContainer .backdropImage::after {
+    animation: orb-hero-fuera linear both, orb-arte-entra .45s var(--orb-ease) .35s backwards;
+    animation-timeline: scroll(root), auto;
+    animation-range: 0 calc(var(--orb-hero) * .9), normal;
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  body:has(.itemDetailPage:not(.hide) .detailPagePrimaryContainer .itemName:not(:empty)) .backdropContainer .backdropImage::after {
+    transition: opacity .45s var(--orb-ease) .35s;
+  }
+}
+
+/* Ficha sin fondo global (móvil, o «Fondos» apagado): su propio arte, fundido. */
+body:has(.itemDetailPage:not(.hide)):not(:has(.backdropContainer .displayingBackdropImage[style*="url("])) .itemDetailPage:not(.hide) .itemBackdrop[style*="url("] {
+  background-size: cover;
+  background-position: center 30%;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+/* Ficha móvil: el cartel vuelve a su columna y monta sobre el arte. */
+.layout-mobile .itemDetailPage .infoWrapper > .detailImageContainer > .card {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: min(30vw, 8.5rem);
+  max-width: none;
+  margin: 0;
+}
+/* Temporada en móvil: cartel y título en una fila, sin columna vacía. */
+@media (max-width: 600px) {
+  .layout-mobile .itemDetailPage .detailPagePrimaryContainer:has(#childrenContent .listItem[data-type="Episode"]) {
+    grid-template-columns: minmax(0, 1fr);
+    & > .detailRibbon { grid-area: 1 / 1 / 2 / -1; }
+    & .detailRibbon .infoWrapper { display: flex; align-items: flex-end; gap: 1rem; width: 100%; }
+    & .infoWrapper > .detailImageContainer { position: static; flex: 0 0 min(30vw, 7rem); height: auto; }
+    & .infoWrapper > .detailImageContainer > .card { position: relative; inset: auto; width: 100%; }
+    & .infoWrapper > .nameContainer { flex: 1 1 auto; min-width: 0; text-align: start; }
+    & .nameContainer :is(.parentName, .itemName) { text-align: start; }
+    & .mainDetailButtons { width: 100%; margin-top: .75rem; }
+  }
+}
+/* El título de serie es un enlace-botón: Jellyfin lo centra. */
+.itemDetailPage .nameContainer .parentName .button-link { text-align: start; justify-content: flex-start; }
+/* Temporada entre 601 y 800 px: columna alineada a la izquierda como la sinopsis. */
+@media (max-width: 800px) {
+  .itemDetailPage .detailPagePrimaryContainer:has(#childrenContent .listItem[data-type="Episode"]) > .detailRibbon {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    align-content: flex-start;
+  }
+}
+
+/* Panel de administración */
+body .MuiListItemAvatar-root { --jf-palette-info-main: var(--orb-raised); }
+body .MuiListItemAvatar-root .MuiAvatar-root { box-shadow: inset 0 0 0 1px var(--orb-line-2); }
+body .defaultCardBackground { background-color: var(--orb-raised); }
+body .MuiCardMedia-root.defaultCardBackground:not([style*="url("]) {
+  background-image: radial-gradient(ellipse at 75% 5%, rgb(242 154 46 / 10%), transparent 65%);
+}
+body .MuiDrawer-paper .MuiListItemButton-root {
+  margin-inline: .5rem;
+  border-radius: 12px;
+  color: var(--orb-muted);
+}
+@media (hover: hover) {
+  body .MuiDrawer-paper .MuiListItemButton-root:hover { background-color: rgb(255 255 255 / 5%); }
+}
+body .MuiDrawer-paper .MuiListItemButton-root.Mui-selected,
+body .MuiDrawer-paper .MuiListItemButton-root.Mui-selected:hover,
+body .MuiDrawer-paper .MuiListItemButton-root.Mui-selected.Mui-focusVisible {
+  color: var(--orb-brand-2);
+  background: linear-gradient(110deg, rgb(242 154 46 / 13%), rgb(242 154 46 / 5%));
+  box-shadow: inset 2px 0 0 var(--orb-brand), inset 0 0 0 1px rgb(242 154 46 / 21%);
+}
+body .MuiDrawer-paper .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root { color: var(--orb-brand-2); }
+body .MuiDrawer-paper .MuiListItemButton-root.Mui-focusVisible { outline: 2px solid var(--orb-brand-2); outline-offset: -2px; }
+
 /* ── 12. Accesibilidad y movimiento ───────────────────────────────── */
 @media (forced-colors: active) {
-  .skinBody .card:focus-within .cardScalable::after { outline: 2px solid Highlight; outline-offset: -3px; }
+  .skinBody .card:is(:focus-visible, :has(:focus-visible)) .cardScalable::after { outline: 2px solid Highlight; outline-offset: -3px; }
+  .dialog .actionSheetMenuItem:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .skinBody .cardScalable,
@@ -1143,6 +1386,15 @@ body:not(:has(.backdropContainer .displayingBackdropImage[style*="url("]))
   :is(#loginPage, #forgotPasswordPage, .forgotPasswordPinPage, #selectServerPage)::after { animation: none; }
   /* El arte se apaga igual con el scroll, pero sin desplazarse. */
   body:has(.itemDetailPage:not(.hide)) .backdropContainer .backdropImage::after { animation-name: orb-hero-apagar; }
+  body:has(.itemDetailPage:not(.hide) .detailPagePrimaryContainer .itemName:not(:empty)) .backdropContainer .backdropImage::after { animation-name: orb-hero-apagar, orb-arte-entra; }
+  .button-submit,
+  :is(#forgotPasswordPage, .forgotPasswordPinPage) .submit,
+  body .MuiButton-containedPrimary:not(.MuiButtonGroup-grouped) { transition: background-color .15s ease; }
+  .sectionTitleTextButton :is(.material-icons, svg) { transition: none; }
+  .button-submit:is(:hover, :active),
+  :is(#forgotPasswordPage, .forgotPasswordPinPage) .submit:is(:hover, :active),
+  body .MuiButton-containedPrimary:not(.MuiButtonGroup-grouped):is(:hover, :active),
+  .sectionTitleTextButton:hover :is(.material-icons, svg) { transform: none; }
 }
 /* Equipos modestos (TV, móviles antiguos): sin desenfoques caros. */
 @media (prefers-reduced-transparency: reduce) {
