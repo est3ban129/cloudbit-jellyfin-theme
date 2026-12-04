@@ -475,7 +475,10 @@ body header .MuiAvatar-colorDefault {
     padding-inline-end: max(2.6rem, 38px);
   }
 }
-@media (max-width: 600px) {
+.itemDetailPage .detailPageSecondaryContainer .emby-scroller-container {
+  overflow-x: clip;
+}
+@media (max-width: 800px) {
   .itemDetailPage .detailPagePrimaryContainer {
     display: flex;
     flex-wrap: wrap;
@@ -493,9 +496,6 @@ body header .MuiAvatar-colorDefault {
     inset: auto;
     width: 100%;
     margin: 0;
-  }
-  .itemDetailPage .detailPageSecondaryContainer .emby-scroller-container {
-    overflow-x: clip;
   }
   .itemDetailPage .itemBackdrop { height: clamp(9rem, 48vw, 14rem); }
   .itemDetailPage .detailRibbon {
@@ -555,4 +555,22 @@ body header .MuiAvatar-colorDefault {
 
 body .MuiMenuItem-root .MuiListItemIcon-root:has([data-testid="ArrowUpwardIcon"], [data-testid="ArrowDownwardIcon"]) {
   color: var(--orb-brand);
+}
+
+/* Orientación cuando Jellyfin ha creado las secciones y todas están ocultas. */
+html:lang(es) #favoritesTab {
+  --orb-favorites-hint: "Aquí aparecen los títulos que marcas con el corazón.";
+}
+html:lang(en) #favoritesTab {
+  --orb-favorites-hint: "Titles you mark with the heart appear here.";
+}
+#favoritesTab.is-active > .sections:has(> .verticalSection.hide):not(:has(> :not(.hide)))::before {
+  content: var(--orb-favorites-hint, none);
+  display: block;
+  margin: 1rem clamp(1rem, 4vw, 4rem);
+  padding: 1.25rem;
+  background: var(--orb-panel);
+  border: 1px solid var(--orb-line);
+  border-radius: var(--orb-card);
+  color: var(--orb-muted);
 }
