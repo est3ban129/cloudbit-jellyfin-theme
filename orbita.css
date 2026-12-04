@@ -196,7 +196,7 @@ body {
   box-shadow: 0 3px 12px rgb(0 0 0 / 22%), 0 0 0 1px var(--orb-line);
 }
 #homeTab .cardText {
-  text-align: start;
+  text-align: start !important; /* Jellyfin centra .cardTextCentered con !important. */
   padding-inline: .15rem;
 }
 #homeTab .cardText-first { font-weight: 600; }
