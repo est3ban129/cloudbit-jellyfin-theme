@@ -306,3 +306,85 @@ body:has(#moviesPage:not(.hide)) header .MuiToolbar-dense .MuiButtonGroup-root {
 :is(#homeTab, #moviesPage) .cardOverlayContainer {
   background: linear-gradient(to bottom, rgb(7 11 18 / 5%) 0%, rgb(7 11 18 / 12%) 65%, rgb(7 11 18 / 50%) 100%);
 }
+
+/* La luz recorre solo el filo superior. Los controles conservan su posición. */
+@keyframes orb-copper-pass {
+  from { background-position: 130% 0; opacity: 0; }
+  15%, 75% { opacity: 1; }
+  to { background-position: -30% 0; opacity: 0; }
+}
+@keyframes orb-resume-in {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(#homeTab, #moviesPage) .card:is(:hover, :focus-within) .cardScalable::before {
+    content: "";
+    position: absolute;
+    inset: 0 5px auto;
+    height: 3px;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, #ffd39f, #fff8ed, transparent) no-repeat;
+    background-size: 24% 100%;
+    animation: orb-copper-pass 620ms ease-out both;
+  }
+  #homeTab .card:has(.itemProgressBar):is(:hover, :focus-within) .cardOverlayFab-primary {
+    animation: orb-resume-in 180ms ease-out both;
+  }
+}
+#homeTab .itemProgressBarForeground {
+  background: linear-gradient(to right, var(--orb-brand) 0%, var(--orb-brand) max(0%, calc(100% - 9px)), #ffe6bc);
+  border-radius: inherit;
+  box-shadow: 2px 0 5px rgb(255 194 124 / 48%);
+}
+
+/* La propia imagen de Jellyfin sigue detrás del bloque principal. */
+.itemDetailPage .detailPageWrapperContainer { background: transparent; }
+.itemDetailPage .itemBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(7 11 18 / 75%) 0%, rgb(7 11 18 / 65%) 48%, transparent 90%);
+}
+.itemDetailPage .detailPagePrimaryContainer {
+  background: linear-gradient(90deg, rgb(7 11 18 / 97%) 8%, rgb(7 11 18 / 91%) 55%, rgb(7 11 18 / 66%) 82%, rgb(7 11 18 / 30%));
+}
+.itemDetailPage :is(.itemName, .overview) { text-shadow: 0 1px 4px #070b12; }
+.itemDetailPage .detailPageSecondaryContainer { background: var(--orb-bg); }
+@media (max-width: 52rem) {
+  .itemDetailPage .itemBackdrop::after {
+    background: linear-gradient(to top, rgb(7 11 18 / 91%), transparent 72%);
+  }
+  .itemDetailPage .detailPagePrimaryContainer {
+    background: linear-gradient(to top, var(--orb-bg) 25%, rgb(7 11 18 / 88%) 85%, rgb(7 11 18 / 75%));
+  }
+}
+
+/* Un arco detrás de la tarjeta de acceso, con una sola entrada. */
+#loginPage > .padded-left:has(> .manualLoginForm:not(.hide)) {
+  position: relative;
+  isolation: isolate;
+}
+#loginPage > .padded-left:has(> .manualLoginForm:not(.hide))::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -.9rem 7% auto;
+  height: 2rem;
+  border-radius: 50%;
+  border-top: 1px solid #d9a15f;
+  clip-path: inset(0 0 58%);
+  transform: rotate(-3deg);
+}
+@keyframes orb-login-arc {
+  from { opacity: 0; transform: translateY(.35rem) rotate(-12deg); }
+  to { opacity: 1; transform: rotate(-3deg); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  #loginPage > .padded-left:has(> .manualLoginForm:not(.hide))::before {
+    animation: orb-login-arc 720ms ease-out both;
+  }
+}
