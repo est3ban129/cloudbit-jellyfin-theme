@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Orbita Inter";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.0/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 /* Órbita · Cloudbit para Jellyfin Web */
 :root {
   --orb-bg: #070b12;
@@ -8,13 +15,14 @@
   --orb-muted: #b9c5d5;
   --orb-brand: #f29a2e;
   --orb-brand-ink: #15100a;
+  --orb-meta: #99aac0;
   --orb-line: rgb(185 197 213 / 16%);
   --orb-card: 18px;
   --orb-control: 11px;
 }
 
 body {
-  font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Orbita Inter", "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--orb-text);
 }
 
@@ -77,10 +85,8 @@ body {
   border-color: var(--orb-brand);
 }
 
-#loginPage, #forgotPasswordPage {
-  background: radial-gradient(ellipse at 18% 8%, rgb(157 141 255 / 12%), transparent 50%),
-    radial-gradient(ellipse at 90% 100%, rgb(217 161 95 / 9%), transparent 55%),
-    var(--orb-bg);
+:is(#loginPage, #forgotPasswordPage, #homeTab, #moviesPage, #tvshowsPage, #searchPage, #favoritesTab) {
+  background: radial-gradient(65% 340px at 90% 0, rgb(157 141 255 / 4%), transparent 80%), var(--orb-bg);
 }
 
 #loginPage .readOnlyContent, #loginPage form { max-width: 26rem; }
@@ -116,9 +122,8 @@ body {
   width: min(29rem, calc(100% - 2rem));
   margin-inline: auto;
   padding: clamp(1.25rem, 4vw, 2.25rem);
-  background: linear-gradient(150deg, #172232, var(--orb-panel) 58%);
+  background: var(--orb-panel);
   border: 1px solid var(--orb-line);
-  border-top: 2px solid #d9a15f;
   border-radius: var(--orb-card);
   box-shadow: 0 18px 58px rgb(0 0 0 / 25%);
 }
@@ -173,37 +178,26 @@ body {
 #forgotPasswordPage .fieldDescription { color: var(--orb-muted); }
 
 /* Portada: títulos y controles comparten el mismo alineado que las carátulas. */
-#homeTab {
-  background: radial-gradient(ellipse 75% 24rem at 10% 0, rgb(157 141 255 / 8%), transparent), var(--orb-bg);
-}
+
 #homeTab .verticalSection { margin-bottom: clamp(1rem, 2vw, 2rem); }
 #homeTab .sectionTitle {
-  color: var(--orb-text);
-  font-weight: 650;
-  letter-spacing: -.025em;
+  color: var(--orb-muted);
+  font-size: 1.1em;
+  font-weight: 600;
+  letter-spacing: normal;
 }
-#homeTab .sectionTitle::before {
-  content: "";
-  display: inline-block;
-  width: .22em;
-  height: .85em;
-  margin-inline-end: .5em;
-  border-radius: 1em;
-  background: var(--orb-brand);
-  vertical-align: -.02em;
-}
-:is(#homeTab, #moviesPage) :is(.cardScalable, .cardImageContainer, .cardOverlayContainer) { border-radius: 14px; }
-:is(#homeTab, #moviesPage) .cardScalable {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) :is(.cardScalable, .cardImageContainer, .cardOverlayContainer) { border-radius: var(--orb-poster-radius, 14px); }
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardScalable {
   background-color: var(--orb-raised);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%), 0 8px 24px rgb(0 0 0 / 12.5%), 0 0 0 1px rgb(237 246 255 / 13%);
 }
-:is(#homeTab, #moviesPage) .cardText {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardText {
   text-align: start !important; /* Jellyfin centra .cardTextCentered con !important. */
   padding-inline: .15rem;
 }
-:is(#homeTab, #moviesPage) .cardText-first { font-weight: 600; }
-:is(#homeTab, #moviesPage) .cardText-secondary { font-size: .9em; color: var(--orb-muted); }
-:is(#homeTab, #moviesPage) .itemProgressBar {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardText-first { font-weight: 500; }
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardText-secondary { font-size: .875em; color: var(--orb-meta); }
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .itemProgressBar {
   height: .3rem;
   border-radius: 1rem;
   background: rgb(7 11 18 / 80%);
@@ -215,16 +209,16 @@ body {
   border-radius: 50%;
 }
 #homeTab .emby-scrollbuttons-button:disabled { opacity: .35; }
-:is(#homeTab, #moviesPage) .cardOverlayFab-primary {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardOverlayFab-primary {
   color: var(--orb-brand-ink);
   background: var(--orb-brand);
 }
 /* El marco queda dentro de la imagen y por encima de las capas de Jellyfin. */
-:is(#homeTab, #moviesPage) .cardScalable {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardScalable {
   isolation: isolate;
   overflow: hidden;
 }
-:is(#homeTab, #moviesPage) .cardScalable::after {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardScalable::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -232,64 +226,58 @@ body {
   pointer-events: none;
   border-radius: inherit;
 }
-:is(#homeTab, #moviesPage) .innerCardFooter:has(.itemProgressBar) {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .innerCardFooter:has(.itemProgressBar) {
   inset-inline: .7rem;
   bottom: .4rem;
   width: auto;
 }
 @media (hover: hover) {
-  :is(#homeTab, #moviesPage) .card:hover .cardScalable::after {
+  :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .card:hover .cardScalable::after {
     box-shadow: inset 0 0 0 3px var(--orb-brand), inset 0 0 0 4px var(--orb-brand-ink);
   }
 }
-:is(#homeTab, #moviesPage) .card:focus-within .cardScalable::after {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .card:focus-within .cardScalable::after {
   box-shadow: inset 0 0 0 3px var(--orb-brand), inset 0 0 0 4px var(--orb-brand-ink);
 }
 
 /* Biblioteca de películas */
-#moviesPage {
-  background: linear-gradient(165deg, #101925, var(--orb-bg) 32rem);
-}
-#moviesPage .cardText-first {
-  padding-block-start: .45rem;
-  line-height: 1.35;
-}
-#moviesPage .alphaPicker-fixed-right .MuiPaper-root,
-body:has(#moviesPage:not(.hide)) header .MuiToolbar-dense .MuiButtonGroup-root {
+
+:is(#moviesPage, #tvshowsPage) .alphaPicker-fixed-right .MuiPaper-root,
+body:has(:is(#moviesPage, #tvshowsPage):not(.hide)) header .MuiToolbar-dense .MuiButtonGroup-root {
   background: var(--orb-panel);
   color: var(--orb-text);
   border-radius: var(--orb-control);
   box-shadow: inset 0 0 0 1px var(--orb-line);
 }
-#moviesPage .alphaPicker-fixed-right .MuiToggleButton-root {
+:is(#moviesPage, #tvshowsPage) .alphaPicker-fixed-right .MuiToggleButton-root {
   color: var(--orb-muted);
   border-color: transparent;
 }
-#moviesPage .alphaPicker-fixed-right .Mui-selected {
+:is(#moviesPage, #tvshowsPage) .alphaPicker-fixed-right .Mui-selected {
   background: var(--orb-brand);
   color: var(--orb-brand-ink);
 }
 @media (hover: hover) {
-  body:has(#moviesPage:not(.hide)) header .MuiToolbar-dense button:enabled:hover,
-  #moviesPage .alphaPicker-fixed-right button:enabled:hover {
+  body:has(:is(#moviesPage, #tvshowsPage):not(.hide)) header .MuiToolbar-dense button:enabled:hover,
+  :is(#moviesPage, #tvshowsPage) .alphaPicker-fixed-right button:enabled:hover {
     color: var(--orb-brand);
     background: var(--orb-raised);
   }
 }
 
 /* Acciones de la esquina inferior de las carátulas, clásicas y React. */
-:is(#homeTab, #moviesPage) .cardOverlayButton-br {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardOverlayButton-br {
   --orb-action-tint: rgb(242 154 46 / 22%);
 }
-:is(#homeTab, #moviesPage) .cardOverlayButton-br button:is(:hover, :focus-visible, :active) {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardOverlayButton-br button:is(:hover, :focus-visible, :active) {
   color: var(--orb-brand);
   background-color: var(--orb-action-tint);
 }
-:is(#homeTab, #moviesPage) .cardOverlayButton-br button:focus-visible {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardOverlayButton-br button:focus-visible {
   outline: 2px solid var(--orb-brand);
   outline-offset: -2px;
 }
-:is(#homeTab, #moviesPage) .cardOverlayButton-br :is(
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardOverlayButton-br :is(
   button[data-isfavorite="true"] .favorite,
   .playstatebutton-icon-played,
   .MuiSvgIcon-colorError,
@@ -300,91 +288,82 @@ body:has(#moviesPage:not(.hide)) header .MuiToolbar-dense .MuiButtonGroup-root {
 }
 
 /* La biblioteca React superpone un enlace del tamaño del póster. */
-:is(#homeTab, #moviesPage) .cardOverlayContainer > a.cardImageContainer {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardOverlayContainer > a.cardImageContainer {
   background: transparent;
 }
-:is(#homeTab, #moviesPage) .cardOverlayContainer {
+:is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardOverlayContainer {
   background: linear-gradient(to bottom, rgb(7 11 18 / 5%) 0%, rgb(7 11 18 / 12%) 65%, rgb(7 11 18 / 50%) 100%);
 }
 
-/* La luz recorre solo el filo superior. Los controles conservan su posición. */
-@keyframes orb-copper-pass {
-  from { background-position: 130% 0; opacity: 0; }
-  15%, 75% { opacity: 1; }
-  to { background-position: -30% 0; opacity: 0; }
+
+/* El catálogo del panel utiliza títulos de dos líneas y metadatos más suaves. */
+html:not(.layout-tv) :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardText-first {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  padding: 8px 0 0;
+  font-size: max(15px, .9375rem);
+  line-height: 1.6;
 }
-@keyframes orb-resume-in {
-  from { opacity: .45; }
-  to { opacity: 1; }
+html:not(.layout-tv) :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .cardText-secondary {
+  padding: 2px 0 0;
+  font-size: max(13px, .8125rem);
+  line-height: 1.54;
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(#homeTab, #moviesPage) .card:is(:hover, :focus-within) .cardScalable::before {
-    content: "";
-    position: absolute;
-    inset: 0 5px auto;
-    height: 3px;
-    z-index: 5;
-    pointer-events: none;
-    background: linear-gradient(100deg, transparent, #ffd39f, #fff8ed, transparent) no-repeat;
-    background-size: 24% 100%;
-    animation: orb-copper-pass 620ms ease-out both;
+html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:has(> .portraitCard) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 18px 16px;
+}
+html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap > .portraitCard {
+  width: auto;
+  min-width: 0;
+}
+html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap > .portraitCard > .cardBox {
+  margin: 0;
+}
+@media (max-width: 480px) {
+  :root { --orb-poster-radius: 11px; }
+  html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:has(> .portraitCard) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
   }
-  #homeTab .card:has(.itemProgressBar):is(:hover, :focus-within) .cardOverlayFab-primary {
-    animation: orb-resume-in 180ms ease-out both;
-  }
-}
-#homeTab .itemProgressBarForeground {
-  background: linear-gradient(to right, var(--orb-brand) 0%, var(--orb-brand) max(0%, calc(100% - 9px)), #ffe6bc);
-  border-radius: inherit;
-  box-shadow: 2px 0 5px rgb(255 194 124 / 48%);
 }
 
-/* La propia imagen de Jellyfin sigue detrás del bloque principal. */
-.itemDetailPage .detailPageWrapperContainer { background: transparent; }
-.itemDetailPage .itemBackdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgb(7 11 18 / 75%) 0%, rgb(7 11 18 / 65%) 48%, transparent 90%);
-}
-.itemDetailPage .detailPagePrimaryContainer {
-  background: linear-gradient(90deg, rgb(7 11 18 / 97%) 8%, rgb(7 11 18 / 91%) 55%, rgb(7 11 18 / 66%) 82%, rgb(7 11 18 / 30%));
-}
-.itemDetailPage :is(.itemName, .overview) { text-shadow: 0 1px 4px #070b12; }
+/* La ficha conserva navegación propia y utiliza las superficies del panel. */
+.itemDetailPage .detailPageWrapperContainer { background-color: var(--orb-panel); }
+.itemDetailPage .detailPagePrimaryContainer { background: var(--orb-panel); }
 .itemDetailPage .detailPageSecondaryContainer { background: var(--orb-bg); }
-@media (max-width: 52rem) {
-  .itemDetailPage .itemBackdrop::after {
-    background: linear-gradient(to top, rgb(7 11 18 / 91%), transparent 72%);
-  }
-  .itemDetailPage .detailPagePrimaryContainer {
-    background: linear-gradient(to top, var(--orb-bg) 25%, rgb(7 11 18 / 88%) 85%, rgb(7 11 18 / 75%));
-  }
+.itemDetailPage .itemName { color: var(--orb-text); text-shadow: 0 1px 4px var(--orb-bg); }
+.itemDetailPage .overview { color: var(--orb-muted); line-height: 1.6; }
+.itemDetailPage .itemBackdrop {
+  background-image: linear-gradient(to top, rgb(7 11 18 / 72%), transparent 65%);
 }
+.itemDetailPage .detailButton:not(.btnPlay) { color: var(--orb-text); }
+.skinBody .listItem:focus-within { background-color: var(--orb-raised); }
 
-/* Un arco detrás de la tarjeta de acceso, con una sola entrada. */
-#loginPage > .padded-left:has(> .manualLoginForm:not(.hide)) {
-  position: relative;
-  isolation: isolate;
+/* Menús de filtros, navegación y formularios. */
+#reactRoot :is(.MuiDialog-paper, .MuiMenu-paper, .MuiPopover-paper) {
+  color: var(--orb-text);
+  background-color: var(--orb-panel);
+  background-image: none;
+  border: 1px solid var(--orb-line);
+  border-radius: var(--orb-control);
 }
-#loginPage > .padded-left:has(> .manualLoginForm:not(.hide))::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: -.9rem 7% auto;
-  height: 2rem;
-  border-radius: 50%;
-  border-top: 1px solid #d9a15f;
-  clip-path: inset(0 0 58%);
-  transform: rotate(-3deg);
+body:has(main .libraryPage:not(.hide), #homeTab:not(.hide)) header.MuiAppBar-root {
+  background: rgb(10 15 24 / 96%);
+  color: var(--orb-text);
+  border-bottom: 1px solid var(--orb-line);
 }
-@keyframes orb-login-arc {
-  from { opacity: 0; transform: translateY(.35rem) rotate(-12deg); }
-  to { opacity: 1; transform: rotate(-3deg); }
+#reactRoot .MuiMenuItem-root.Mui-selected {
+  background-color: rgb(242 154 46 / 12%);
+  color: #ffb45e;
 }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  #loginPage > .padded-left:has(> .manualLoginForm:not(.hide))::before {
-    animation: orb-login-arc 720ms ease-out both;
-  }
+#reactRoot :is(.MuiCheckbox-root, .MuiRadio-root).Mui-checked { color: var(--orb-brand); }
+body :is(.emby-input, .emby-select, .emby-textarea) { border-color: #526176; }
+body :is(.emby-input, .emby-select, .emby-textarea):focus { border-color: #ffb45e; }
+#reactRoot :is(.MuiTypography-root, .MuiButtonBase-root, .MuiInputBase-root) {
+  font-family: inherit;
 }
