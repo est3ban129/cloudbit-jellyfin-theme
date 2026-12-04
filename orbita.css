@@ -103,8 +103,11 @@ body header.MuiAppBar-root .skinHeader { background: transparent; backdrop-filte
 /* Vistas de la cabecera: como los enlaces de la barra lateral del panel. */
 body header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-root:not(.MuiButton-sizeLarge) {
   position: relative;
-  min-height: 36px;
-  padding: 6px 12px;
+  box-sizing: border-box;
+  height: 34px;
+  min-height: 0;
+  margin-block: 7px;
+  padding: 0 12px;
   border: 1px solid transparent;
   border-radius: 12px;
   color: var(--orb-muted);
@@ -115,6 +118,9 @@ body header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-root:
   transition: color .15s ease, background-color .15s ease, border-color .15s ease;
 }
 body header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-root:not(.MuiButton-sizeLarge) .MuiButton-startIcon { opacity: .8; }
+body header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root:has(> a.MuiButton-root) { gap: 4px; align-items: center; }
+/* Aire entre la cabecera fija y la primera fila de la portada. */
+#homeTab { padding-top: .75rem; }
 body header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-textPrimary:not(.MuiButton-sizeLarge) {
   color: var(--orb-brand-2);
   border-color: rgb(242 154 46 / 21%);
@@ -350,11 +356,9 @@ html:not(.layout-tv) :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .ca
   background: transparent;
 }
 
+/* Sin elevación: Jellyfin aplica contain: content a cada .card y recortaría
+   el filo superior y la sombra. El filo y el acercamiento bastan. */
 @media (hover: hover) and (pointer: fine) {
-  .skinBody .card:hover .cardScalable {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgb(0 0 0 / 33%), 0 0 20px rgb(242 154 46 / 8%);
-  }
   .skinBody .card:hover .cardScalable::after { box-shadow: inset 0 0 0 1px rgb(255 180 94 / 70%); }
   .skinBody .card:hover .cardScalable :is(a.cardImageContainer, .cardContent > .cardImageContainer) { transform: scale(1.05); }
 }
@@ -570,6 +574,8 @@ body .MuiTooltip-tooltip {
 :is(#forgotPasswordPage, .forgotPasswordPinPage) .fieldDescription { color: var(--orb-muted); }
 
 /* ── 8. Bibliotecas ───────────────────────────────────────────────── */
+/* La rejilla empieza con aire bajo la barra de la biblioteca, no pegada a ella. */
+.libraryPage.pageWithAbsoluteTabs:not(.hide) .itemsContainer.vertical-wrap { padding-top: 1.25rem; }
 html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:has(> .portraitCard):not(:has(> .card:not(.portraitCard))) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
@@ -1129,7 +1135,6 @@ body:not(:has(.backdropContainer .displayingBackdropImage[style*="url("]))
   .itemDetailPage .detailButton {
     transition: none;
   }
-  .skinBody .card:hover .cardScalable,
   .skinBody .card:hover .cardScalable :is(a.cardImageContainer, .cardContent > .cardImageContainer),
   .skinBody .card .cardOverlayFab-primary:is(:hover, :focus-visible):not(:disabled),
   .itemDetailPage .detailButton.btnPlay:hover { transform: none; }
