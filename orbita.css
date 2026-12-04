@@ -192,8 +192,10 @@ body {
   background: var(--orb-brand);
   vertical-align: -.02em;
 }
+#homeTab :is(.cardScalable, .cardImageContainer, .cardOverlayContainer) { border-radius: 14px; }
 #homeTab .cardScalable {
-  box-shadow: 0 3px 12px rgb(0 0 0 / 22%), 0 0 0 1px var(--orb-line);
+  background-color: var(--orb-raised);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%), 0 8px 24px rgb(0 0 0 / 12.5%), 0 0 0 1px rgb(237 246 255 / 13%);
 }
 #homeTab .cardText {
   text-align: start !important; /* Jellyfin centra .cardTextCentered con !important. */
