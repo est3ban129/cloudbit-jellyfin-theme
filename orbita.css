@@ -108,6 +108,15 @@ body header.MuiAppBar-root > .MuiToolbar-dense:first-child { min-height: 64px; }
   body header.MuiAppBar-root > .MuiToolbar-dense:first-child { min-height: 56px; }
 }
 body header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a.MuiButton-sizeLarge { font-size: max(16px, 1rem); }
+/* Logo cb del panel en vez del de Jellyfin (la imagen va junto a esta hoja). La
+   web le pone un máximo en línea de 1.25em: de ahí los !important. */
+body header.MuiAppBar-root .MuiStack-root > a.MuiButton-sizeLarge .MuiButton-startIcon img {
+  content: url("img/logo-cb.png");
+  height: 1.75em;
+  width: auto;
+  max-height: none !important;
+  max-width: none !important;
+}
 body header.MuiAppBar-root .MuiIconButton-root .MuiSvgIcon-root { font-size: 1.6rem; }
 
 /* Vistas de la cabecera: como los enlaces de la barra lateral del panel. */
