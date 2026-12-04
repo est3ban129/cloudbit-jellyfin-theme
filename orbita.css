@@ -22,6 +22,18 @@
 }
 
 body {
+  --jf-palette-primary-main: var(--orb-brand);
+  --jf-palette-primary-mainChannel: 242 154 46;
+  --jf-palette-primary-contrastText: var(--orb-brand-ink);
+  --jf-palette-secondary-main: #ffb45e;
+  --jf-palette-secondary-mainChannel: 255 180 94;
+  --jf-palette-secondary-contrastText: var(--orb-brand-ink);
+  --jf-palette-text-primary: var(--orb-text);
+  --jf-palette-text-secondary: var(--orb-muted);
+  --jf-palette-background-paper: var(--orb-panel);
+  --jf-palette-background-paperChannel: 16 25 37;
+  --jf-palette-divider: var(--orb-line);
+  --jf-palette-action-hover: rgb(185 197 213 / 9%);
   font-family: "Orbita Inter", "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--orb-text);
 }
@@ -66,9 +78,9 @@ body {
 }
 
 .playbackProgress > div, .itemProgressBarForeground,
-.mdl-slider-background-lower { background-color: var(--orb-brand); }
+.mdl-slider-background-lower:not(.mdl-slider-background-lower-clear) { background-color: var(--orb-brand); }
 
-.button-submit, #forgotPasswordPage #btnSubmit, .detailButton.btnPlay {
+.button-submit, :is(#forgotPasswordPage, .forgotPasswordPinPage) .submit, .detailButton.btnPlay {
   background-color: var(--orb-brand);
   color: var(--orb-brand-ink);
   border-radius: var(--orb-control);
@@ -85,22 +97,18 @@ body {
   border-color: var(--orb-brand);
 }
 
-:is(#loginPage, #forgotPasswordPage, #homeTab, #moviesPage, #tvshowsPage, #searchPage, #favoritesTab) {
+:is(#loginPage, #forgotPasswordPage, .forgotPasswordPinPage, #homeTab, #moviesPage, #tvshowsPage, #searchPage, #favoritesTab) {
   background: radial-gradient(65% 340px at 90% 0, rgb(157 141 255 / 4%), transparent 80%), var(--orb-bg);
 }
 
 #loginPage .readOnlyContent, #loginPage form { max-width: 26rem; }
-
-.itemDetailPage .detailPagePrimaryContainer {
-  background: linear-gradient(to top, rgb(7 11 18 / 96%), rgb(7 11 18 / 68%));
-}
 
 .videoOsdBottom {
   background: linear-gradient(to top, rgb(7 11 18 / 96%), transparent);
 }
 
 @media (hover: hover) {
-  .button-submit:hover, #forgotPasswordPage #btnSubmit:hover, .detailButton.btnPlay:hover { background-color: #ffb45e; }
+  .button-submit:hover, :is(#forgotPasswordPage, .forgotPasswordPinPage) .submit:hover, .detailButton.btnPlay:hover { background-color: #ffb45e; }
   .card:hover .cardImageContainer { box-shadow: inset 0 0 0 1px var(--orb-line); }
 }
 
@@ -117,7 +125,7 @@ body {
 
 /* Acceso manual: la selección visual de perfiles conserva su rejilla. */
 #loginPage > .padded-left:has(> .manualLoginForm:not(.hide)),
-#forgotPasswordPage > .padded-left {
+:is(#forgotPasswordPage, .forgotPasswordPinPage) > .padded-left {
   box-sizing: border-box;
   width: min(29rem, calc(100% - 2rem));
   margin-inline: auto;
@@ -134,8 +142,8 @@ body {
 }
 
 #loginPage .sectionTitle { margin: 0 0 1.25rem; }
-:is(#loginPage, #forgotPasswordPage) .inputContainer { margin-bottom: 1rem; }
-:is(#loginPage, #forgotPasswordPage) .emby-input {
+:is(#loginPage, #forgotPasswordPage, .forgotPasswordPinPage) .inputContainer { margin-bottom: 1rem; }
+:is(#loginPage, #forgotPasswordPage, .forgotPasswordPinPage) .emby-input {
   box-sizing: border-box;
   min-height: 2.8rem;
   width: 100%;
@@ -143,14 +151,14 @@ body {
   background: var(--orb-bg);
   border-color: #526176;
 }
-:is(#loginPage, #forgotPasswordPage) .emby-input:focus { border-color: var(--orb-brand); }
+:is(#loginPage, #forgotPasswordPage, .forgotPasswordPinPage) .emby-input:focus { border-color: var(--orb-brand); }
 #loginPage .emby-checkbox:checked ~ .checkboxOutline {
   background: var(--orb-brand);
   border-color: var(--orb-brand);
   color: var(--orb-brand-ink);
 }
 #loginPage .btnQuick, #loginPage .btnManual, #loginPage .btnSelectServer,
-#forgotPasswordPage .btnCancel {
+:is(#loginPage, #forgotPasswordPage, .forgotPasswordPinPage) .btnCancel {
   background: var(--orb-raised);
   border: 1px solid var(--orb-line);
   color: var(--orb-text);
@@ -168,14 +176,14 @@ body {
   outline-offset: 2px;
 }
 
-#forgotPasswordPage .forgotPasswordForm { width: 100%; margin: 0; }
-#forgotPasswordPage h1 {
+:is(.forgotPasswordForm, .forgotPasswordPinForm) { width: 100%; margin: 0; }
+:is(#forgotPasswordPage, .forgotPasswordPinPage) h1 {
   margin: 0 0 1.25rem;
   font-size: 1.65em;
   font-weight: 600;
   letter-spacing: -.02em;
 }
-#forgotPasswordPage .fieldDescription { color: var(--orb-muted); }
+:is(#forgotPasswordPage, .forgotPasswordPinPage) .fieldDescription { color: var(--orb-muted); }
 
 /* Portada: títulos y controles comparten el mismo alineado que las carátulas. */
 
@@ -312,21 +320,22 @@ html:not(.layout-tv) :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .ca
   font-size: max(13px, .8125rem);
   line-height: 1.54;
 }
-html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:has(> .portraitCard) {
+html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:has(> .portraitCard):not(:has(> .card:not(.portraitCard))) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
   gap: 18px 16px;
 }
-html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap > .portraitCard {
+html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:not(:has(> .card:not(.portraitCard))) > .portraitCard {
   width: auto;
   min-width: 0;
 }
-html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap > .portraitCard > .cardBox {
+html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:not(:has(> .card:not(.portraitCard))) > .portraitCard > .cardBox {
   margin: 0;
+  margin-bottom: 0 !important; /* Jellyfin fija aquí el margen del modo flexible. */
 }
 @media (max-width: 480px) {
   :root { --orb-poster-radius: 11px; }
-  html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:has(> .portraitCard) {
+  html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:has(> .portraitCard):not(:has(> .card:not(.portraitCard))) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px 12px;
   }
@@ -338,32 +347,116 @@ html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap > .portraitCa
 .itemDetailPage .detailPageSecondaryContainer { background: var(--orb-bg); }
 .itemDetailPage .itemName { color: var(--orb-text); text-shadow: 0 1px 4px var(--orb-bg); }
 .itemDetailPage .overview { color: var(--orb-muted); line-height: 1.6; }
-.itemDetailPage .itemBackdrop {
+.itemDetailPage .itemBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-image: linear-gradient(to top, rgb(7 11 18 / 72%), transparent 65%);
 }
 .itemDetailPage .detailButton:not(.btnPlay) { color: var(--orb-text); }
 .skinBody .listItem:focus-within { background-color: var(--orb-raised); }
 
 /* Menús de filtros, navegación y formularios. */
-#reactRoot :is(.MuiDialog-paper, .MuiMenu-paper, .MuiPopover-paper) {
+body :is(.MuiDialog-paper, .MuiMenu-paper, .MuiPopover-paper) {
   color: var(--orb-text);
   background-color: var(--orb-panel);
   background-image: none;
   border: 1px solid var(--orb-line);
   border-radius: var(--orb-control);
 }
-body:has(main .libraryPage:not(.hide), #homeTab:not(.hide)) header.MuiAppBar-root {
+body:has(main .libraryPage:not(.hide, #videoOsdPage), #homeTab:not(.hide)) header.MuiAppBar-root:not(.osdHeader) {
   background: rgb(10 15 24 / 96%);
   color: var(--orb-text);
   border-bottom: 1px solid var(--orb-line);
 }
-#reactRoot .MuiMenuItem-root.Mui-selected {
+body .MuiMenuItem-root.Mui-selected {
   background-color: rgb(242 154 46 / 12%);
   color: #ffb45e;
 }
-#reactRoot :is(.MuiCheckbox-root, .MuiRadio-root).Mui-checked { color: var(--orb-brand); }
+body :is(.MuiCheckbox-root, .MuiRadio-root).Mui-checked { color: var(--orb-brand); }
 body :is(.emby-input, .emby-select, .emby-textarea) { border-color: #526176; }
 body :is(.emby-input, .emby-select, .emby-textarea):focus { border-color: #ffb45e; }
-#reactRoot :is(.MuiTypography-root, .MuiButtonBase-root, .MuiInputBase-root) {
+body :is(.MuiTypography-root, .MuiButtonBase-root, .MuiInputBase-root) {
   font-family: inherit;
+}
+
+/* Capas flotantes, búsqueda y casillas accesibles. */
+body .MuiPopover-paper .MuiAccordion-root {
+  background: var(--orb-panel);
+  color: var(--orb-text);
+}
+body .MuiPopover-paper .MuiAccordionSummary-root:is(:hover, .Mui-expanded, .Mui-focusVisible) {
+  background: var(--orb-raised);
+}
+body .MuiMenuItem-root.Mui-focusVisible,
+body .MuiAccordionSummary-root.Mui-focusVisible {
+  outline: 2px solid #ffb45e;
+  outline-offset: -2px;
+}
+#searchPage .searchfields-txtSearch {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-inline: .8em;
+  caret-color: #ffb45e;
+  background-color: var(--orb-panel);
+}
+body .emby-checkbox:checked ~ .checkboxOutline {
+  background: var(--orb-brand);
+  border-color: var(--orb-brand);
+}
+body .emby-checkbox:checked ~ .checkboxOutline .checkboxIcon-checked {
+  color: var(--orb-brand-ink);
+}
+body .emby-checkbox:focus-visible ~ .checkboxOutline {
+  outline: 2px solid #ffb45e;
+  outline-offset: 3px;
+}
+.skinBody .cardTextCentered > .textActionButton { text-align: start !important; }
+@media (forced-colors: active) {
+  .skinBody .card:focus-within .cardScalable::after {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+/* Filas de temporada y estados de las acciones clásicas. */
+.itemDetailPage .listItem[data-type="Episode"] {
+  color: var(--orb-text);
+  background: var(--orb-panel);
+  border-block-end: 1px solid var(--orb-line);
+}
+.itemDetailPage .listItem[data-type="Episode"] .listItemImage {
+  border-radius: var(--orb-control);
+  overflow: hidden;
+}
+.itemDetailPage .listItem[data-type="Episode"] .listItemMediaInfo { color: var(--orb-meta); }
+.itemDetailPage .listItem[data-type="Episode"] .listItem-overview { color: var(--orb-muted); }
+.itemDetailPage .listItem[data-type="Episode"]:focus-within { background: var(--orb-raised); }
+@media (hover: hover) {
+  .itemDetailPage .listItem[data-type="Episode"]:hover { background: var(--orb-raised); }
+}
+.skinBody :is(.listItemButton, .detailButton):is(:hover, :focus-visible),
+.skinBody [data-played="true"] .check, .skinBody [data-isfavorite="true"] .favorite {
+  color: var(--orb-brand);
+}
+/* Reproductores de vídeo y audio. */
+.mdl-slider::-webkit-slider-thumb { background: var(--orb-brand); }
+.mdl-slider::-moz-range-thumb { background: var(--orb-brand); }
+#videoOsdPage .sliderMarker.watched { background: var(--orb-brand); }
+.sliderBubble {
+  background: var(--orb-panel);
+  color: var(--orb-text);
+  border-radius: var(--orb-control);
+}
+#videoOsdPage .osdControls button:is(:hover, :focus-visible),
+.dialog .actionsheetMenuItemIcon.check { color: var(--orb-brand); }
+#videoOsdPage :is(.osdTimeText, .osdPositionText, .osdDurationText) {
+  font-variant-numeric: tabular-nums;
+}
+.dialog .actionSheetMenuItem:is(:hover, :focus-visible) {
+  background-color: var(--orb-raised);
+  color: var(--orb-text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skinBody .cardOverlayContainer > .cardOverlayFab-primary:hover { transform: none; transition: none; }
 }
