@@ -276,3 +276,25 @@ body:has(#moviesPage:not(.hide)) header .MuiToolbar-dense .MuiButtonGroup-root {
     background: var(--orb-raised);
   }
 }
+
+/* Acciones de la esquina inferior de las carátulas, clásicas y React. */
+:is(#homeTab, #moviesPage) .cardOverlayButton-br {
+  --orb-action-tint: rgb(242 154 46 / 22%);
+}
+:is(#homeTab, #moviesPage) .cardOverlayButton-br button:is(:hover, :focus-visible, :active) {
+  color: var(--orb-brand);
+  background-color: var(--orb-action-tint);
+}
+:is(#homeTab, #moviesPage) .cardOverlayButton-br button:focus-visible {
+  outline: 2px solid var(--orb-brand);
+  outline-offset: -2px;
+}
+:is(#homeTab, #moviesPage) .cardOverlayButton-br :is(
+  button[data-isfavorite="true"] .favorite,
+  .playstatebutton-icon-played,
+  .MuiSvgIcon-colorError,
+  button:is(:hover, :focus-visible, :active) > .material-icons,
+  button:is(:hover, :focus-visible, :active) > svg
+) {
+  color: var(--orb-brand);
+}
