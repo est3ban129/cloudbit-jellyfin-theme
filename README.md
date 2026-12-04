@@ -16,7 +16,7 @@ La tipografía Inter se carga desde jsDelivr; si falla, se usa la del sistema.
 Para cargar esta versión, coloca esta línea al principio del campo **CSS personalizado** y guarda los cambios. La URL va fijada a un commit: al publicar cambios hay que actualizar el identificador.
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/est3ban129/cloudbit-jellyfin-theme@12aff3183ee6caf7b97dc3e6bf8e4b95e23981ae/orbita.css");
+@import url("https://cdn.jsdelivr.net/gh/est3ban129/cloudbit-jellyfin-theme@6f0c8c34a3185c5c0e572f3f260b71f957d05a58/orbita.css");
 ```
 
 También puedes instalar una copia local del CSS siguiendo estos pasos.
