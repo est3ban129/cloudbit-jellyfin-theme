@@ -342,7 +342,9 @@ html:not(.layout-tv) :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .ca
 .skinBody .cardOverlayButton-br .cardOverlayButton:focus-visible { outline: 2px solid var(--orb-brand-2); outline-offset: -2px; }
 .skinBody .cardOverlayButton-br :is(button[data-isfavorite="true"] .favorite, [data-isfavorite="true"] svg) { color: var(--orb-fav); }
 .skinBody .cardOverlayButton-br :is(.playstatebutton-icon-played, button[data-played="true"] .check, [data-played="true"] svg) { color: var(--orb-ok); }
-.skinBody .cardOverlayButton-br .MuiSvgIcon-colorError { color: var(--orb-fav); }
+/* MUI usa el mismo color de estado para «Visto» y «Favorito». */
+.skinBody .cardOverlayButton-br .MuiSvgIcon-colorError[data-testid="CheckIcon"] { color: var(--orb-ok); }
+.skinBody .cardOverlayButton-br .MuiSvgIcon-colorError[data-testid="FavoriteIcon"] { color: var(--orb-fav); }
 
 /* Indicadores (visto, episodios sin ver, grabando…): chips de cristal. */
 .skinBody :is(.indicator, .countIndicator, .playedIndicator) {
@@ -359,11 +361,13 @@ html:not(.layout-tv) :is(#homeTab, .libraryPage, #searchPage, #favoritesTab) .ca
   font-variant-numeric: tabular-nums;
 }
 .skinBody .playedIndicator { color: var(--orb-ok); }
+/* Jellyfin Web 12.4 asigna al SVG el color oscuro de los botones primarios. */
+.skinBody :is(.indicator, .countIndicator, .playedIndicator) svg.indicatorIcon { fill: currentColor; }
 .skinBody :is(.indicator, .countIndicator, .playedIndicator) .material-icons { font-size: 1rem; }
 
 /* Progreso: barra fina y redonda, en el color de la marca. */
 .playbackProgress > div, .itemProgressBarForeground,
-.mdl-slider-background-lower:not(.mdl-slider-background-lower-clear) { background-color: var(--orb-brand-2); }
+.skinBody .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear) { background-color: var(--orb-brand-2); }
 .skinBody .itemProgressBar {
   height: 4px;
   border-radius: 99px;
@@ -676,6 +680,12 @@ html:not(.layout-tv) :is(#moviesPage, #tvshowsPage) .vertical-wrap:not(:has(> .c
 
 /* Índice A–Z: una píldora discreta; la letra elegida es la única en naranja. */
 :is(#moviesPage, #tvshowsPage) .alphaPicker-fixed-right .MuiPaper-root {
+  /* En horizontal o con letra grande, permitir llegar hasta la Z sin mover la lista. */
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
   background: rgb(16 25 37 / 80%);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -1276,9 +1286,9 @@ body:not(:has(.backdropContainer .displayingBackdropImage[style*="url("]))
   background: linear-gradient(to top, rgb(7 11 18 / 94%), rgb(7 11 18 / 55%) 55%, transparent);
 }
 .skinHeader.osdHeader { background: linear-gradient(to bottom, rgb(7 11 18 / 80%), transparent); }
-.mdl-slider::-webkit-slider-thumb { background: var(--orb-brand-2); box-shadow: 0 0 0 4px rgb(242 154 46 / 22%); }
-.mdl-slider::-moz-range-thumb { background: var(--orb-brand-2); }
-.mdl-slider-background-upper { background: rgb(255 255 255 / 18%); }
+.skinBody .mdl-slider::-webkit-slider-thumb { background: var(--orb-brand-2); box-shadow: 0 0 0 4px rgb(242 154 46 / 22%); }
+.skinBody .mdl-slider::-moz-range-thumb { background: var(--orb-brand-2); }
+.skinBody .mdl-slider-background-upper { background: rgb(255 255 255 / 18%); }
 #videoOsdPage .sliderMarker.watched { background: var(--orb-brand-2); }
 .sliderBubble {
   background: var(--orb-raised);

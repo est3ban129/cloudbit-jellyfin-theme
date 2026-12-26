@@ -33,7 +33,17 @@ async function probar(page) {
   </style><body class="skinBody">
     <div class="skinHeader semiTransparent"></div>
     <div class="mainDrawer"><a class="navMenuOption navMenuOption-selected">Cine</a></div>
-    <div id="moviesPage"><div class="alphaPicker-fixed-right"><button class="MuiToggleButton-root Mui-selected">A</button></div></div>
+    <div id="moviesPage"><div class="alphaPicker-fixed-right" style="height:90px">
+      <div class="MuiPaper-root"><button class="MuiToggleButton-root Mui-selected">A</button>
+        <div style="height:350px"></div><button class="MuiToggleButton-root">Z</button>
+      </div>
+    </div></div>
+    <div class="playedIndicator indicator"><svg class="indicatorIcon" width="20" height="20"></svg></div>
+    <div class="cardOverlayButton-br">
+      <svg class="MuiSvgIcon-colorError" data-testid="CheckIcon" width="18" height="18"></svg>
+      <svg class="MuiSvgIcon-colorError" data-testid="FavoriteIcon" width="18" height="18"></svg>
+    </div>
+    <div class="mdl-slider-background-lower"></div>
     <select class="emby-select emby-select-withcolor"><option>Idioma</option></select>
     <div class="dialog"><button class="actionSheetMenuItem emby-button">Opciones</button></div>
     <div id="forgotPasswordPage"><button class="submit">Recuperar</button></div>
@@ -56,10 +66,26 @@ async function probar(page) {
     </div></div>
     <div class="nowPlayingBar"></div></body></html>`);
   await page.addStyleTag({ path: path.resolve(__dirname, '../orbita.css') });
+  // El cliente carga parte de sus reglas después de la hoja del tema.
+  await page.addStyleTag({ content: `
+    .playedIndicator .indicatorIcon { fill: #15100a; }
+    .alphaPicker-fixed-right .MuiPaper-root { overflow: hidden; }
+    .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear) { background: #00a4dc; }
+  ` });
   const activo = 'rgb(255, 180, 94)';
   comprobar('Menú activo', await estilo('.navMenuOption', 'color'), activo);
   await page.hover('.Mui-selected');
   comprobar('Letra seleccionada bajo el puntero', await estilo('.Mui-selected', 'backgroundColor'), 'rgb(242, 154, 46)');
+  comprobar('La marca de visto es verde', await estilo('.playedIndicator svg', 'fill'), 'rgb(52, 211, 153)');
+  comprobar('Control de visto', await estilo('[data-testid="CheckIcon"]', 'color'), 'rgb(52, 211, 153)');
+  comprobar('Control de favorito', await estilo('[data-testid="FavoriteIcon"]', 'color'), 'rgb(251, 113, 133)');
+  comprobar('Progreso en ámbar', await estilo('.mdl-slider-background-lower', 'backgroundColor'), activo);
+  comprobar('El índice admite desplazamiento', await estilo('.alphaPicker-fixed-right .MuiPaper-root', 'overflowY'), 'auto');
+  comprobar('La Z queda al alcance en pantallas bajas', await page.locator('.alphaPicker-fixed-right').evaluate(el => {
+    const lista = el.firstElementChild;
+    lista.scrollTop = lista.scrollHeight;
+    return lista.scrollTop > 0 && lista.lastElementChild.getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom;
+  }), true);
   await page.focus('select');
   await page.evaluate(() => document.getAnimations().filter(a => a instanceof CSSTransition).forEach(a => a.finish()));
   comprobar('Borde del selector con foco', await estilo('select', 'borderTopColor'), activo);
