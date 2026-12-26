@@ -19,7 +19,9 @@
 | Tu perfil | Ajustes → Pantalla → CSS personalizado, si tu cliente ofrece esta opción |
 | Todo el servidor | Panel de control → Marca (Branding) → CSS personalizado, con permisos de administración |
 
-Pega esta línea al principio del campo, antes de las demás reglas. Guarda y recarga Jellyfin Web.
+**Para usar las correcciones de esta copia**, sigue los pasos de [alojamiento local](docs/instalacion.md#alojamiento-local). La revisión `1ea6964` compacta las fichas sin fondo y corrige el foco y las preferencias visuales. Si tienes el ZIP de esa revisión, la carpeta `temas/` ya contiene las fuentes y el logotipo.
+
+**Para usar la versión anterior desde jsDelivr**, pega esta línea al principio del campo, antes de las demás reglas. Guarda y recarga Jellyfin Web.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/est3ban129/cloudbit-jellyfin-theme@ebfed1e3e793545961d0320da465d02b82dc86af/orbita.css");
@@ -33,7 +35,7 @@ La URL fija la [revisión `ebfed1e`](CHANGELOG.md#9-de-diciembre-de-2026--episod
 | --- | --- |
 | Acceso | Luces en el fondo, campos con foco visible y botón principal ámbar. |
 | Inicio y bibliotecas | Cabecera translúcida, carátulas con zoom al pasar el ratón, progreso e índice A–Z. |
-| Fichas | Fondo panorámico, luz ambiental, reparto y selectores de audio y subtítulos. |
+| Fichas | Fondo panorámico cuando hay imagen, vista compacta cuando falta, reparto y selectores de audio y subtítulos. |
 | Temporadas | Episodios en filas de ancho completo y reproducción centrada en la miniatura. |
 | Reproductor | Controles y barras de progreso a juego con el catálogo. |
 

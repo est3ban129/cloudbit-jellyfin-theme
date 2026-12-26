@@ -1,10 +1,17 @@
 # Historial de Órbita para Jellyfin Web
 
-El tema se identifica por la revisión de [`orbita.css`](orbita.css). La última que cambió la apariencia es [`ebfed1e`](https://github.com/est3ban129/cloudbit-jellyfin-theme/commit/ebfed1e3e793545961d0320da465d02b82dc86af), del 9 de diciembre de 2026. El plugin Cloudbit Orbita lleva su propia numeración.
+El tema se identifica por la revisión de [`orbita.css`](orbita.css). El plugin Cloudbit Orbita lleva su propia numeración.
 
 ## Sin publicar
 
-- Se añaden capturas de escritorio y móvil, una [guía de instalación y retirada](docs/instalacion.md) y [ejemplos para personalizar la apariencia](docs/personalizacion.md). El CSS sigue en `ebfed1e`.
+### `1ea6964` · Fichas y accesibilidad
+
+- Si Jellyfin omite el fondo y el logotipo, la ficha aprovecha el espacio bajo la cabecera. El cartel, los botones y los títulos largos caben en pantallas estrechas. Se conserva el arte disponible, incluido el fotograma de episodio en navegadores compatibles.
+- El foco sigue visible al pasar el ratón sobre un cartel, al usar selectores y al activar colores forzados en menús y carátulas. El menú y el índice A–Z conservan la selección al mover el puntero.
+- En ventanas bajas se puede desplazar el índice hasta la Z. En Jellyfin Web 12.4 se distinguen de nuevo la marca verde de visto, el corazón rosa y los controles ámbar de reproducción y volumen.
+- Al reducir el movimiento, los botones dejan de saltar al pulsarlos. Al reducir la transparencia, la cabecera, los episodios y la barra de reproducción tienen fondos sólidos.
+- Las reglas de miniaturas y botones de episodios ya no afectan a otras filas de la lista.
+- Se añaden pruebas de regresión en Chromium, capturas de escritorio y móvil, una [guía de instalación y retirada](docs/instalacion.md) y [ejemplos para personalizar la apariencia](docs/personalizacion.md).
 
 ## 14 de diciembre de 2026 · Instalación
 

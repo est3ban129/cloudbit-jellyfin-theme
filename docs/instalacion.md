@@ -31,10 +31,12 @@ Para volver a la hoja independiente, desactiva primero **Aplicar el tema Órbita
 
 ## Alojamiento local
 
-Elige una ruta que todos los dispositivos puedan abrir. En el ejemplo es `/temas/orbita/ebfed1e/`, bajo el mismo origen HTTPS que Jellyfin. Sustituye el prefijo si el servidor usa otra ruta. La carpeta necesita un servidor web que la publique. Copiarla al directorio de configuración de Jellyfin por sí solo no crea una URL.
+Si tienes el ZIP de la revisión `1ea6964`, extrae la carpeta `temas/` y pasa al paso 3. Para preparar la copia a partir del repositorio, sigue todos los pasos.
+
+Elige una ruta que todos los dispositivos puedan abrir. En el ejemplo es `/temas/orbita/1ea6964/`, bajo el mismo origen HTTPS que Jellyfin. Sustituye el prefijo si el servidor usa otra ruta. La carpeta necesita un servidor web que la publique. Copiarla al directorio de configuración de Jellyfin por sí solo no crea una URL.
 
 ```text
-temas/orbita/ebfed1e/
+temas/orbita/1ea6964/
 ├── orbita.css
 ├── img/
 │   └── logo-cb.png
@@ -58,12 +60,12 @@ temas/orbita/ebfed1e/
 3. Publica la carpeta e importa la copia al principio de **CSS personalizado**.
 
    ```css
-   @import url("/temas/orbita/ebfed1e/orbita.css");
+   @import url("/temas/orbita/1ea6964/orbita.css");
    ```
 
 4. Recarga con la pestaña **Red** abierta. La hoja debe responder con CSS y el logotipo con una imagen. Las fuentes se solicitan según el texto visible. Comprueba que Órbita ya no solicita archivos a jsDelivr.
 
-**Si pegas la hoja completa** en lugar de importarla, cambia también las rutas relativas del logo y de las fuentes por rutas desde la raíz del sitio, como `/temas/orbita/ebfed1e/img/logo-cb.png`. La hoja pegada pierde la referencia a la carpeta donde la guardaste.
+**Si pegas la hoja completa** en lugar de importarla, cambia también las rutas relativas del logo y de las fuentes por rutas desde la raíz del sitio, como `/temas/orbita/1ea6964/img/logo-cb.png`. La hoja pegada pierde la referencia a la carpeta donde la guardaste.
 
 ## Vistas en móvil
 
@@ -72,7 +74,7 @@ temas/orbita/ebfed1e/
   <img src="capturas/ficha-movil.jpg" width="260" alt="Ficha móvil de Cielo de Cobre con cartel y controles, sin fondo panorámico">
 </p>
 
-Estas capturas y la [ficha de escritorio](capturas/ficha-escritorio.jpg) usan el mismo CSS en Jellyfin Web 12.4.0, con una biblioteca ficticia y recursos servidos en un entorno aislado. La vista móvil se simuló en Chromium a 390 × 844. En esta ficha el cliente móvil omitió el fondo panorámico. El cartel, los controles y el texto siguieron disponibles.
+Las capturas muestran Jellyfin Web 12.4.0 con una biblioteca ficticia y recursos locales. En Chromium a 390 × 844, la ficha sin fondo panorámico coloca el cartel y los botones justo bajo el menú. Cuando Jellyfin proporciona la imagen, se conserva el panorama como en la [ficha de escritorio](capturas/ficha-escritorio.jpg).
 
 ## Cuando algo no se ve bien
 
