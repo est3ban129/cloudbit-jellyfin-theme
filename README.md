@@ -1,32 +1,50 @@
 # Órbita para Jellyfin Web
 
-Tema oficial de Cloudbit para Jellyfin Web. Usa los mismos colores, radios y piezas que el panel y su sección Catálogo, para que pasar de uno a otro no se note:
+Órbita es el tema de Cloudbit para Jellyfin Web. Usa el arte de cada película como fondo de la ficha y reserva el ámbar para la acción principal, el progreso y el foco. Los favoritos se distinguen en rosa y los títulos vistos en verde.
 
-- Carátulas con filo fino, velo y zoom al pasar el ratón, como la rejilla del Catálogo.
-- Cabecera de cristal con pastillas; la vista activa en ámbar, como la barra lateral del panel.
-- Ficha con la luz ambiental del arte desenfocado detrás. El arte nítido se funde al hacer scroll (en navegadores con animaciones por scroll).
-- Temporadas con los episodios en filas de cristal, y acceso con los orbes del login del panel.
-- El ámbar se reserva para la acción principal y el estado activo. Favorito en rosa, visto en verde.
-- Foco visible con teclado y mando, y respeto a «reducir movimiento» y «reducir transparencia».
+[Instalación](#instalar-el-tema) · [Personalización](docs/personalizacion.md) · [Guía y problemas frecuentes](docs/instalacion.md) · [Historial de cambios](CHANGELOG.md)
 
-La tipografía Inter se carga desde jsDelivr; si falla, se usa la del sistema.
+![Ficha de Cielo de Cobre con el fondo panorámico, el cartel y los controles de reproducción](docs/capturas/ficha-escritorio.jpg)
 
-## Instalar
+*Jellyfin Web 12.4.0 con una película y arte de demostración. [Ver el acceso y la ficha en móvil](docs/instalacion.md#vistas-en-móvil).*
 
-Si tienes el plugin Cloudbit Orbita y has activado **Aplicar el tema Órbita**, el plugin ya incluye el CSS, el logotipo y las fuentes. Retira únicamente la importación de Órbita de **CSS personalizado** para evitar que se cargue dos veces. Conserva los demás estilos que hayas añadido.
+## Instalar el tema
 
-Para instalar el tema por separado, coloca esta línea al principio de **CSS personalizado** y guarda los cambios. La URL apunta a la última revisión que modificó el CSS. Actualiza el identificador al cambiar de versión.
+**Si ya tienes Cloudbit Orbita**, abre **Panel de control → Plugins → Cloudbit Orbita**. Activa **Aplicar el tema Órbita**, guarda y recarga. El plugin incluye el CSS, el logotipo y las fuentes. Retira cualquier importación o copia previa de Órbita en el servidor y en tu perfil. Conserva los demás estilos.
+
+**Para usar solo el CSS**, guarda una copia de tus estilos y elige dónde aplicarlo.
+
+| Alcance | Dónde pegar la línea |
+| --- | --- |
+| Tu perfil | Ajustes → Pantalla → CSS personalizado, si tu cliente ofrece esta opción |
+| Todo el servidor | Panel de control → Marca (Branding) → CSS personalizado, con permisos de administración |
+
+Pega esta línea al principio del campo, antes de las demás reglas. Guarda y recarga Jellyfin Web.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/est3ban129/cloudbit-jellyfin-theme@ebfed1e3e793545961d0320da465d02b82dc86af/orbita.css");
 ```
 
-También puedes instalar una copia local del CSS siguiendo estos pasos.
+La URL fija la [revisión `ebfed1e`](CHANGELOG.md#9-de-diciembre-de-2026--episodios) del 9 de diciembre de 2026, que centra el botón de reproducción de los episodios. Cada dispositivo descarga de jsDelivr la hoja, el logotipo y las fuentes Inter que necesite. Para redes sin acceso al CDN, consulta [cómo alojar el tema localmente](docs/instalacion.md#alojamiento-local).
 
-1. Accede como administrador a Jellyfin Web y abre **Panel de control → Branding → CSS personalizado**.
-2. Guarda una copia de los estilos existentes. Si pegas el contenido de `orbita.css` directamente, sustituye la ruta relativa `img/logo-cb.png` por la URL donde sirvas el logotipo. Para prescindir de jsDelivr también tendrás que servir localmente las dos fuentes Inter y cambiar sus URL.
-3. Guarda y recarga Jellyfin Web. Para retirar Órbita, restaura el contenido anterior.
+## Qué cambia
 
-El CSS se aplica a los clientes basados en Jellyfin Web. La apariencia depende de los selectores disponibles en tu versión. Para comprobarla, abre Inicio, una ficha de serie, una temporada y el reproductor. Las cabeceras usan el fondo panorámico de Jellyfin. Si el cliente omite ese fondo y admite anclajes CSS, el tema reutiliza la imagen de un episodio cuando está disponible. Prueba también el acceso en una ventana privada y recorre el catálogo con el teclado.
+| Vista | Aspecto y comportamiento |
+| --- | --- |
+| Acceso | Luces en el fondo, campos con foco visible y botón principal ámbar. |
+| Inicio y bibliotecas | Cabecera translúcida, carátulas con zoom al pasar el ratón, progreso e índice A–Z. |
+| Fichas | Fondo panorámico, luz ambiental, reparto y selectores de audio y subtítulos. |
+| Temporadas | Episodios en filas de ancho completo y reproducción centrada en la miniatura. |
+| Reproductor | Controles y barras de progreso a juego con el catálogo. |
 
-[Personalización CSS en Jellyfin](https://jellyfin.org/docs/general/clients/css-customization/)
+El CSS cambia el aspecto de los clientes que usan Jellyfin Web. Las aplicaciones con interfaz nativa conservan su propio diseño. Algunos efectos dependen del navegador, de las imágenes disponibles y de las preferencias de movimiento y transparencia.
+
+El **carrusel de portada** con «Sigue donde lo dejaste», las chispas al pulsar y el brillo de las bibliotecas 4K pertenecen al plugin. Para cambiar solo los colores, las esquinas o el logotipo, basta con [añadir tus propias reglas](docs/personalizacion.md).
+
+## Actualizar o volver atrás
+
+- **Con `@import`**, cambia la línea existente por la de la revisión elegida y recarga. Para volver atrás, recupera la línea anterior. Para quitar el tema, elimina esa línea y los ajustes que dependan de ella.
+- **Con el plugin**, el tema se actualiza con el complemento. Puedes desmarcar **Aplicar el tema Órbita** y mantener el carrusel.
+- **Con una copia local**, conserva juntos el CSS y sus recursos. Sigue la [guía de actualización y retirada](docs/instalacion.md#actualizar-o-retirar).
+
+[Hoja de estilos](orbita.css) · [Logotipo](img/logo-cb.png) · [Personalización CSS en Jellyfin](https://jellyfin.org/docs/general/clients/css-customization/)
